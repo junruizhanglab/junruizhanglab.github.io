@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Global Site Tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-25P89RPHYD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-25P89RPHYD');
+  </script>
+  <meta charset="UTF-8" />
+  <title>Lab News - Junrui's Lab</title>
+  <link rel="icon" type="image/x-icon" href="images/zlab8.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      background: url('images/carbon-texture.jpg'), linear-gradient(to right, #1a1c1e, #243b55);
+      /*background: linear-gradient(to right, grey, #1a1c1e);*/
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #ddd;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #0b1c30;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    /* Hamburger Menu Styles */
+    .nav-toggle {
+      display: none; /* Hidden checkbox for toggle */
+    }
+
+    .nav-toggle-label {
+      display: none; /* Hidden on larger screens */
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #fdb714;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      transition: opacity 0.3s ease-in-out; /* Smooth transition for menu */
+    }
+
+    nav a {
+      margin-left: 1rem;
+      text-decoration: none;
+      color: #fdb714;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    /* Mobile Styles with Hamburger Menu */
+    @media (max-width: 768px) {
+      header {
+        padding: 0.8rem 1rem;
+        flex-wrap: wrap;
+      }
+
+      .nav-toggle-label {
+        display: block; /* Show hamburger icon on mobile */
+      }
+
+      nav {
+        display: none; /* Completely hide nav by default on mobile */
+        flex-direction: column;
+        align-items: flex-start;
+        background: #0b1c30; /* Match header background */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 1rem;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        opacity: 0; /* Ensure it's not visible */
+        z-index: 998;
+      }
+
+      nav a {
+        margin-left: 0;
+        margin-bottom: 1rem; /* More spacing between links */
+        font-size: 1rem;
+        padding: 0.5rem 0; /* Add padding for better tap target */
+        width: 100%; /* Full width for better click area */
+        border-bottom: 1px solid #1c3c5a; /* Separator line between links */
+      }
+
+      nav a:last-child {
+        border-bottom: none; /* Remove separator for the last link */
+      }
+
+      /* Show nav when checkbox is checked */
+      .nav-toggle:checked ~ nav {
+        display: flex; /* Show the menu */
+        opacity: 1; /* Fade in */
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 0.6rem 1rem;
+      }
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 3rem 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 2rem 1rem; /* Reduced padding on mobile */
+      }
+    }
+
+    .section-title {
+      font-size: 2rem;
+      color: #fdb714;
+      border-left: 4px solid #fdb714;
+      padding-left: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .section-title {
+        font-size: 1.5rem; /* Smaller section title on mobile */
+      }
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #fdb714;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 1rem;
+      position: relative;
+      padding-left: 3rem;
+    }
+
+    @media (max-width: 768px) {
+      .timeline-item {
+        padding-left: 2.5rem; /* Adjust padding for smaller screens */
+      }
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      top: 0.6rem;
+      left: 10px;
+      width: 12px;
+      height: 12px;
+      background: #fdb714;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(253,183,20,0.2);
+    }
+
+    .news-date {
+      font-size: 0.9rem;
+      color: #aaa;
+      white-space: nowrap;
+      width: 90px;
+    }
+
+    @media (max-width: 768px) {
+      .news-date {
+        font-size: 0.8rem;
+        width: 80px; /* Slightly smaller width on mobile */
+      }
+    }
+
+    .news-content {
+      background: #1c1f24;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      flex: 1;
+      box-shadow: 0 0 5px rgba(0,0,0,0.2);
+      text-decoration: none;
+      transition: all 0.25s ease-in-out;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .news-content {
+        padding: 0.8rem 1rem; /* Slightly less padding on mobile */
+      }
+    }
+
+    .news-content:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 12px rgba(253,183,20,0.3);
+    }
+
+    .news-content h3 {
+      margin: 0;
+      color: #fff;
+      font-size: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+      .news-content h3 {
+        font-size: 1rem; /* Smaller heading on mobile */
+      }
+    }
+
+    .news-content p {
+      margin: 0.4rem 0 0;
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+
+    @media (max-width: 768px) {
+      .news-content p {
+        font-size: 0.9rem; /* Smaller text on mobile */
+      }
+    }
+
+    footer {
+      background: #0b1c30;
+      color: #ccc;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      margin-top: 0; /* Remove potential gap */
+    }
+    
+    .video-link {
+      font-weight: 500;
+      color: #007acc;
+      text-decoration: none;
+    }
+    .video-link:hover {
+      text-decoration: underline;
+    }
+
+    
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong style="color: #fdb714;">Dr. Zhang's Lab</strong></div>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+    <label for="nav-toggle" class="nav-toggle-label">☰</label>
+    <nav>
+      <a href="index.html">HOME</a>
+      <a href="about.html">ABOUT</a>
+      <a href="news.html">LAB NEWS</a>
+      <a href="members.html">GROUP MEMBERS</a>
+      <a href="collab.html">COLLABORATION</a>
+      <a href="publications.html">PUBLICATIONS</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2 class="section-title">📢 Lab News & Highlights</h2>
+    <div class="timeline">
+            
+            
+            
+      <!--<div class="timeline-item">-->
+      <!--  <div class="news-date">2025-05-27</div>-->
+      <!--  <a class="news-content" href=https://docs.google.com/forms/d/e/1FAIpQLScMs5SOGARxStlMcRQggLhnlTkE4rAJ0FWd167dNaDB1q9fZQ/viewform">-->
+      <!--    <h3>QuakeCoRE Emerging Researchers Chapter Auckland — 2025 Membership Now Open!</h3>-->
+      <!--    <p> Click on 'Read More' to register</p>-->
+      <!--  </a>-->
+      <!--</div>-->
+
+
+    <div class="timeline-item">
+      <div class="news-date">2025-06-16</div>
+      <div class="news-content">
+        <h3><a href="https://www.auckland.ac.nz/en/students/academic-information/postgraduate-students/doctoral/doctoral-opportunities/research-communication-series.html" target="_blank">Research Communication for Doctoral Candidates from Junrui</a></h3>
+        <p>Develop key skills for sharing research with a wide range of audiences and build your reputation as a go-to expert in your research field. </p>
+        <a class="video-link" href="https://www.youtube.com/watch?v=eG96abX0P4k&t=2s" target="_blank" style="display:block; margin-top:8px; color:#4ea1f3;">
+          🎥 Watch doctoral candidate Junrui Zhang (Faculty of Engineering and Design) share some practical tips about research communication.
+        </a>
+      </div>
+    </div>
+
+
+
+
+    <div class="timeline-item">
+      <div class="news-date">2025-05-27</div>
+      <div class="news-content">
+        <h3><a href="https://docs.google.com/forms/d/e/1FAIpQLScMs5SOGARxStlMcRQggLhnlTkE4rAJ0FWd167dNaDB1q9fZQ/viewform" target="_blank">QuakeCoRE Emerging Researchers Chapter Auckland — 2025 Membership Now Open!</a></h3>
+        <p>Click on to register</p>
+        <a class="video-link" href="https://quakecore.nz/" target="_blank" style="display:block; margin-top:8px; color:#4ea1f3;">
+          About QuakeCoRE
+        <a class="video-link" href="https://qercnz.wordpress.com/chapters/auckland/" target="_blank" style="display:block; margin-top:8px; color:#4ea1f3;">
+          About QuakeCoRE Emerging Researchers (Auckland)
+        </a>
+      </div>
+    </div>
+
+            
+            
+    <div class="timeline-item">
+      <div class="news-date">2025-05-16</div>
+      <div class="news-content">
+        <h3><a href="https://quakecore.nz/quakecore-seminar-16-may-2025/" target="_blank">QuakeCoRE Seminar Presentation</a></h3>
+        <p>Dr. Enrique del Rey Castillo will present collaborative research (NZ gov and US team) on FRP strengthening of RC diaphragms and updated design provisions. (10:00 AM NZT)</p>
+        <a class="video-link" href="https://www.youtube.com/watch?v=mppaNfT5vcs" target="_blank" style="display:block; margin-top:8px; color:#4ea1f3;">
+          🎥 Watch the Seminar Video
+        </a>
+      </div>
+    </div>
+
+
+
+        
+      <div class="timeline-item">
+        <div class="news-date">2025-04-10</div>
+        <a class="news-content" href="http://dx.doi.org/10.13140/RG.2.2.25181.12006">
+          <h3>🏛️ 2025 NZSEE Annual Technical Conference</h3>
+          <p>Lab members presented cutting-edge research at the New Zealand Society for Earthquake Engineering Conference in Auckland.</p>
+        </a>
+      </div>
+
+
+      <div class="timeline-item">
+        <div class="news-date">2024-12-17</div>
+        <a class="news-content" href=https://www.linkedin.com/in/junrui-zhang-jz117/">
+          <h3>Congrats Junrui appointed Outreach Officer & Vice President of QERC Auckland</h3>
+          <p>Junrui looks forward to contributing to outreach efforts and supporting the work of early-career researchers in the field of earthquake resilience. Congratulations on this opportunity to serve and grow alongside the research community.</p>
+        </a>
+      </div>
+
+
+      <div class="timeline-item">
+        <div class="news-date">2024-11-14</div>
+        <a class="news-content" href="https://www.researchgate.net/publication/386020612_Failure_Modes_of_Bent_FRP_Anchor_with_Shallow_Embedment">
+          <h3>🌉 fib Symposium 2024 - Resilient Concrete Structures</h3>
+          <p>Lab presented research on resilient concrete structures at the fib Symposium in Christchurch, New Zealand.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2024-10-01</div>
+        <a class="news-content" href="https://profiles.auckland.ac.nz/junrui-zhang/about">
+          <h3>🎖️ Doctoral Full Awards from QuakeCoRE RO-15 Scholarship</h3>
+          <p>Awarded for research on whole-of-building seismic performance, supporting our ongoing QuakeCoRE DT2 project.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2024-09-17</div>
+        <a class="news-content" href="https://www.linkedin.com/posts/uoa-department-of-civil-and-environmental-engineering_midautumnfestival-chinascholarshipcouncil-activity-7241589912943149057-8Rxk/?utm_source=share&utm_medium=member_desktop&rcm=ACoAACdVlHABsBVJeBF5EcqCZRX7NY4G2-cmDnM">
+          <h3>🥮 CSC Mid-Autumn Festival Ceremony</h3>
+          <p>Lab assisted in organizing the China Scholarship Council’s Mid-Autumn Festival for PhD students and scholars at the University of Auckland.</p>
+        </a>
+      </div>
+
+
+      <div class="timeline-item">
+        <div class="news-date">2024-09-10</div>
+        <a class="news-content" href="https://www.auckland.ac.nz/en/students/academic-information/postgraduate-students/doctoral/doctoral-opportunities/acap/junrui-zhang.html?utm_campaign=SGS-20240910%20Doctoral%20News&utm_medium=email&utm_source=Eloqua">
+          <h3>A big congratulations to Junrui Zhang for completing the Academic Career Advancement Programme (ACAP)!</h3>
+          <p>Junrui Zhang, a doctoral candidate in the Faculty of Engineering and Design, says the Academic Career Advancement Programme (ACAP) is an excellent opportunity to set the foundation for a successful and fulfilling journey in academia.
+</p>
+        </a>
+      </div>
+
+
+      <div class="timeline-item">
+        <div class="news-date">2024-09-05</div>
+        <a class="news-content" href="https://quakecore.nz/2024-annual-meeting-day-two-8440/">
+          <h3>📊 2024 QuakeCoRE Annual Meeting</h3>
+          <p>Lab members participated in lightning talks and poster sessions at the QuakeCoRE Annual Meeting in Napier.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2024-08-01</div>
+        <a class="news-content" href="https://quakecore.nz/2024-annual-meeting-day-two-8440/">
+          <h3>🏆 Championship in QuakeCoRE Lightning Talks</h3>
+          <p>Lab member won the Auckland regional heat of Te Hiranga Rū QuakeCoRE Lightning Talks.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2024-06-25</div>
+        <a class="news-content" href="https://www.linkedin.com/posts/uoa-department-of-civil-and-environmental-engineering_internationalcollaboration-engineering-activity-7267729295802793984-Tnq8?utm_source=share&utm_medium=member_desktop&rcm=ACoAACdVlHABsBVJeBF5EcqCZRX7NY4G2-cmDnM">
+          <h3>🌆 Tongji-UoA Postgraduate Forum</h3>
+          <p>Lab contributed to discussions on seismic resilient cities at the Tongji University and University of Auckland academic forum.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2024-03-27</div>
+        <a class="news-content" href="https://www.youtube.com/watch?v=Fhh_xPdH3q8">
+          <h3>🏗️ 16th FRPRCS Symposium</h3>
+          <p>Presented advancements in fiber-reinforced polymer concrete structures at the FRPRCS-16 Symposium in New Orleans.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2023-11-02</div>
+        <a class="news-content" href="https://www.researchgate.net/publication/391190463_Experimental_Database_of_3162_Unanchored_FRP_Bonded_StripsTies_Tests_for_Externally_Bonded_FRP_Strengthening_on_Reinforced_Concrete_Structures_1994-2024">
+          <h3>🏛️ ACI 2023 Convention, Boston</h3>
+          <p>Lab shared research on FRP applications at the American Concrete Institute Convention in Boston.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2023-09-30</div>
+        <a class="news-content" href="https://profiles.auckland.ac.nz/junrui-zhang">
+          <h3>🔧 Concrete NZ 2023 Conference</h3>
+          <p>Case studies on fiber-reinforced polymer strengthening presented at the Concrete New Zealand Conference in Hamilton.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2023-08-31</div>
+        <a class="news-content" href="http://dx.doi.org/10.13140/RG.2.2.33200.78085">
+          <h3>🛠️ QuakeCoRE Annual Meeting 2023</h3>
+          <p>Lab discussed seismic protection systems and retrofit techniques for steel and reinforced concrete buildings in Napier.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2023-06-23</div>
+        <a class="news-content" href="http://dx.doi.org/10.13140/RG.2.2.32152.20489">
+          <h3>🏗️ SESOC Conference 2023</h3>
+          <p>Presented on industry-specific design issues at the Structural Engineering Society New Zealand Conference in Christchurch.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2023-04-19</div>
+        <a class="news-content" href="http://dx.doi.org/10.13140/RG.2.2.31776.39686">
+          <h3>📐 QuakeCoRE DT2: Diaphragm Assessment</h3>
+          <p>Lab contributed to discussions on diaphragm assessment and FRP use in strengthening at QuakeCoRE DT2 in Auckland.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2023-04-06</div>
+        <a class="news-content" href="https://profiles.auckland.ac.nz/junrui-zhang">
+          <h3>🏛️ ACI Convention 2023, San Francisco</h3>
+          <p>Presented on FRP repair and rehabilitation of concrete at the American Concrete Institute Convention.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2022-10-27</div>
+        <a class="news-content" href="https://www.linkedin.com/posts/junrui-zhang-jz117_i-would-like-to-express-my-heartfelt-gratitude-activity-7124934141103521792-yKmY?utm_source=share&utm_medium=member_desktop&rcm=ACoAACdVlHABsBVJeBF5EcqCZRX7NY4G2-cmDnM">
+          <h3>🏛️ ACI Convention 2022, Dallas</h3>
+          <p>Lab presented on FRP-reinforced concrete at the American Concrete Institute Convention in Dallas.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2022-09-01</div>
+        <a class="news-content" href="https://profiles.auckland.ac.nz/junrui-zhang">
+          <h3>📝 QuakeCoRE Annual Report 2022</h3>
+          <p>Lab contributed to the assessment and retrofit challenges in precast concrete diaphragms at the QuakeCoRE meeting in Napier.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2021-10-01</div>
+        <a class="news-content" href="https://profiles.auckland.ac.nz/junrui-zhang">
+          <h3>🎖️ Doctoral Full Awards from MBIE Smart Ideas</h3>
+          <p>Awarded for research on seismic strengthening of floor diaphragms with CFRP, funded by MBIE Endeavour Fund.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2021-06-01</div>
+        <a class="news-content" href="https://gxy.lzu.edu.cn/xueyuantongzhi/2021/0611/175927.html">
+          <h3>🌟 Outstanding Postgraduate Student</h3>
+          <p>Lab member recognized as an Outstanding Postgraduate Student at Lanzhou University, China.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2020-01-01</div>
+        <a class="news-content" href="https://gxy.lzu.edu.cn/xueyuantongzhi/2019/0827/105890.html">
+          <h3>🎓 Dean’s Scholarship for Exchange Program</h3>
+          <p>Awarded to a lab member for an exchange program at the University of Pittsburgh, supported by Lanzhou University.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2016-05-01</div>
+        <a class="news-content" href="https://profiles.auckland.ac.nz/junrui-zhang/about">
+          <h3>🏆 Championship in 9th National Structural Design Competition</h3>
+          <p>Lab member won the championship in the 9th National Uni-Students’ Structural Design Competition in Kunming.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2015-06-01</div>
+        <a class="news-content" href="https://profiles.auckland.ac.nz/junrui-zhang/about">
+          <h3>🎖️ 2nd-class Prize Outstanding Student Scholarship</h3>
+          <p>Awarded to a lab member at Kunming University of Science and Technology.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2015-05-01</div>
+        <a class="news-content" href="https://profiles.auckland.ac.nz/junrui-zhang/about">
+          <h3>🥉 3rd-class Prize in 8th National Structural Design Competition</h3>
+          <p>Lab member received the 3rd-class prize in the 8th National Uni-Students’ Structural Design Competition.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2014-06-01</div>
+        <a class="news-content" href="https://profiles.auckland.ac.nz/junrui-zhang/about">
+          <h3>🎖️ 3rd-class Prize Outstanding Student Scholarship</h3>
+          <p>Awarded to a lab member at Kunming University of Science and Technology.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2013-07-01</div>
+        <a class="news-content" href="https://profiles.auckland.ac.nz/junrui-zhang/about">
+          <h3>🎖️ Yunnan Provincial Government Scholarship</h3>
+          <p>Awarded to a lab member by the Yunnan Provincial Department of Education.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2013-06-01</div>
+        <a class="news-content" href="https://profiles.auckland.ac.nz/junrui-zhang/about">
+          <h3>📜 SIEMENS PLM Software SE CAD Certification</h3>
+          <p>Lab member earned the SE CAD Associate Application Engineer Certification from Siemens, China.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2013-06-01</div>
+        <a class="news-content" href="https://profiles.auckland.ac.nz/junrui-zhang/about">
+          <h3>🎖️ 1st-class Prize Meritorious Outstanding Student Scholarship</h3>
+          <p>Awarded to a lab member at Kunming University of Science and Technology.</p>
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="news-date">2013-06-01</div>
+        <a class="news-content" href="https://profiles.auckland.ac.nz/junrui-zhang/about">
+          <h3>🎖️ 3rd-class Prize Outstanding Student Scholarship</h3>
+          <p>Awarded to a lab member at Kunming University of Science and Technology.</p>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Junrui Zhang's Lab, University of Auckland | All rights reserved
+  </footer>
+
+  <script>
+    // Close hamburger menu when a link is clicked
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('nav-toggle').checked = false;
+      });
+    });
+  </script>
+</body>
+</html>

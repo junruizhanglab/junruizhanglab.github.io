@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Global Site Tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-25P89RPHYD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-25P89RPHYD');
+  </script>
+  <meta charset="UTF-8" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <title>Collaboration - Junrui's Lab</title>
+  <link rel="icon" type="image/x-icon" href="images/zlab11.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(to right,  #1a1c1e, #2e003e);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #ddd;
+      line-height: 1.6;
+    }
+    header {
+      background: #0b1c30;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    /* Hamburger Menu Styles */
+    .nav-toggle {
+      display: none; /* Hidden checkbox for toggle */
+    }
+    .nav-toggle-label {
+      display: none; /* Hidden on larger screens */
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #fdb714;
+      padding: 0.5rem 1rem; /* Larger tap target */
+      line-height: 1;
+      z-index: 1001; /* Ensure clickable */
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out; /* Smooth transition */
+    }
+    nav a {
+      margin-left: 1rem;
+      text-decoration: none;
+      color: #fdb714;
+      font-weight: 600;
+    }
+    nav a:hover {
+      color: #ffffff;
+    }
+    /* Mobile Styles with Hamburger Menu */
+    @media (max-width: 768px) {
+      header {
+        padding: 0.8rem 1rem;
+        flex-wrap: wrap;
+      }
+      .nav-toggle-label {
+        display: block; /* Show hamburger icon on mobile */
+      }
+      nav {
+        display: none; /* Hidden by default */
+        flex-direction: column;
+        align-items: flex-start;
+        background: #0b1c30; /* Match header background */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 1rem;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        opacity: 0;
+        transform: translateY(-10px); /* Slide effect */
+      }
+      nav a {
+        margin-left: 0;
+        margin-bottom: 1rem; /* More spacing between links */
+        font-size: 1rem;
+        padding: 0.5rem 0; /* Better tap target */
+        width: 100%; /* Full width for click area */
+        border-bottom: 1px solid #1c3c5a; /* Separator line */
+      }
+      nav a:last-child {
+        border-bottom: none; /* Remove separator for last link */
+      }
+      /* Show nav when checkbox is checked */
+      .nav-toggle:checked ~ nav {
+        display: flex; /* Show menu */
+        opacity: 1;
+        transform: translateY(0); /* Slide into place */
+      }
+    }
+    @media (max-width: 480px) {
+      header {
+        padding: 0.6rem 1rem;
+      }
+    }
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 3rem 2rem;
+    }
+    @media (max-width: 768px) {
+      .container {
+        padding: 2rem 1rem; /* Reduced padding on mobile */
+      }
+    }
+    .section-title {
+      font-size: 2rem;
+      color: #fdb714;
+      border-left: 4px solid #fdb714;
+      padding-left: 1rem;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 768px) {
+      .section-title {
+        font-size: 1.5rem; /* Smaller section title on mobile */
+      }
+    }
+    .logo-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+    @media (max-width: 768px) {
+      .logo-grid {
+        gap: 1.5rem; /* Smaller gap on mobile */
+      }
+    }
+    .logo-card {
+      background: grey;
+      border-radius: 10px;
+      padding: 1rem;
+      width: 180px;
+      text-align: center;
+      box-shadow: 0 0 5px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+    @media (max-width: 768px) {
+      .logo-card {
+        width: 150px; /* Smaller cards on mobile */
+      }
+    }
+    .logo-card:hover {
+      transform: scale(1.03);
+    }
+    .logo-card img {
+      max-width: 100%;
+      max-height: 60px;
+      object-fit: contain;
+      margin-bottom: 0.5rem;
+      filter: brightness(0.9);
+    }
+    .logo-card p {
+      font-size: 0.95rem;
+      color: black;
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .logo-card a {
+      color: inherit;
+      text-decoration: none;
+    }
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.4);
+      margin-top: 2rem;
+    }
+    @media (max-width: 768px) {
+      iframe {
+        height: 300px; /* Smaller map height on mobile */
+      }
+    }
+    footer {
+      background: #0b1c30;
+      color: #ccc;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      margin-top: 0; /* Remove potential gap */
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong style="color: #fdb714;">Dr. Zhang's Lab</strong></div>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+    <label for="nav-toggle" class="nav-toggle-label">☰</label>
+    <nav>
+      <a href="index.html">HOME</a>
+      <a href="about.html">ABOUT</a>
+      <a href="news.html">LAB NEWS</a>
+      <a href="members.html">GROUP MEMBERS</a>
+      <a href="collab.html">COLLABORATION</a>
+      <a href="publications.html">PUBLICATIONS</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2 class="section-title">🎓 Academic Institutions</h2>
+    <div class="logo-grid">
+        
+      <div class="logo-card">
+        <a href="https://www.auckland.ac.nz/en.html" target="_blank">
+          <img src="images/logos/uoa.jpg" alt="The University of Auckland">
+          <p>The University of Auckland</p>
+        </a>
+      </div>
+      
+      <div class="logo-card">
+        <a href="https://www.vt.edu/" target="_blank">
+          <img src="images/logos/virginia.png" alt="Virginia Tech">
+          <p>Virginia Tech</p>
+        </a>
+      </div>
+      <div class="logo-card">
+        <a href="https://en.lzu.edu.cn/" target="_blank">
+          <img src="images/logos/lan.png" alt="Lanzhou University">
+          <p>Lanzhou University</p>
+        </a>
+      </div>
+      <div class="logo-card">
+        <a href="https://www.pitt.edu/" target="_blank">
+          <img src="images/logos/pitt.png" alt="University of Pittsburgh">
+          <p>University of Pittsburgh</p>
+        </a>
+      </div>
+      <div class="logo-card">
+        <a href="https://www.tum.de/" target="_blank">
+          <img src="images/logos/tum.png" alt="Technical University of Munich">
+          <p>Technical University of Munich</p>
+        </a>
+      </div>
+      <div class="logo-card">
+        <a href="https://www.hqu.edu.cn/" target="_blank">
+          <img src="images/logos/hqu.png" alt="Huaqiao University">
+          <p>Huaqiao University</p>
+        </a>
+      </div>
+      
+      <div class="logo-card">
+        <a href="https://en.tongji.edu.cn/p/" target="_blank">
+          <img src="images/logos/tongji.jpg" alt="Tongji University">
+          <p>Tongji University</p>
+        </a>
+      </div>
+      
+      
+    </div>
+
+    <h2 class="section-title">🧱 Industry Partners</h2>
+    <div class="logo-grid">
+      <div class="logo-card">
+        <a href="https://www.strongtie.com/" target="_blank">
+          <img src="images/logos/simpson.png" alt="Simpson Strong-Tie">
+          <p>Simpson Strong-Tie</p>
+        </a>
+      </div>
+      
+      <div class="logo-card">
+        <a href="https://klstructures.com/" target="_blank">
+          <img src="images/logos/kls.svg" alt="KL Structures">
+          <p>KL Structures</p>
+        </a>
+      </div>
+      
+      <div class="logo-card">
+        <a href="https://www.concretec.co.nz/" target="_blank">
+          <img src="images/logos/concretec.png" alt="Concretec New Zealand">
+          <p>Concretec New Zealand</p>
+        </a>
+      </div>
+    </div>
+
+    <h2 class="section-title">🏢 Professional Organizations</h2>
+    <div class="logo-grid">
+      
+      <div class="logo-card">
+        <a href="https://www.mbie.govt.nz/" target="_blank">
+          <img src="images/logos/mbie.svg" alt="MBIE">
+          <p>Ministry of Business, Innovation & Employment (MBIE)</p>
+        </a>
+      </div>
+
+      <div class="logo-card">
+        <a href="https://www.naturalhazards.govt.nz/" target="_blank">
+          <img src="images/logos/nhc.svg" alt="NHC">
+          <p>Natural Hazards Commission (NHC)</p>
+        </a>
+      </div>
+
+      <div class="logo-card">
+        <a href="https://www.concrete.org/" target="_blank">
+          <img src="images/logos/aci.png" alt="ACI">
+          <p>American Concrete Institute (ACI)</p>
+        </a>
+      </div>
+      <div class="logo-card">
+        <a href="https://www.nzsee.org.nz/" target="_blank">
+          <img src="images/logos/nzsee.png" alt="NZSEE">
+          <p>NZSEE (Earthquake Engineering)</p>
+        </a>
+      </div>
+      <div class="logo-card">
+        <a href="https://concretenz.org.nz/" target="_blank">
+          <img src="images/logos/concrete-nz.png" alt="Concrete NZ">
+          <p>Concrete New Zealand</p>
+        </a>
+      </div>
+      <div class="logo-card">
+        <a href="https://www.sesoc.org.nz/" target="_blank">
+          <img src="images/logos/sesoc.png" alt="SESOC">
+          <p>SESOC (NZ Structural Society)</p>
+        </a>
+      </div>
+      <div class="logo-card">
+        <a href="https://quakecore.nz/" target="_blank">
+          <img src="images/logos/quakecore0.png" alt="QuakeCoRE">
+          <p>QuakeCoRE NZ</p>
+        </a>
+      </div>
+    </div>
+
+    <h2 class="section-title">🗺 Global Collaboration Map</h2>
+    <iframe
+      src="https://www.google.com/maps/d/u/0/embed?mid=17M_edPVN606JDcrLvzVUFx4t1q6nqmQ&ehbc=2E312F"
+      allowfullscreen
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    <p style="text-align:center; font-size: 0.9rem; color: #aaa; margin-top: 0.5rem;">
+      Click markers for partner locations around the world
+    </p>
+  </div>
+
+  <footer>
+    © 2025 Junrui Zhang's Lab, University of Auckland | All rights reserved
+  </footer>
+
+  <script>
+    // Close hamburger menu when a link is clicked
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('nav-toggle').checked = false;
+      });
+    });
+
+    // Fallback toggle for hamburger menu
+    const navToggle = document.getElementById('nav-toggle');
+    navToggle.addEventListener('change', () => {
+      const nav = document.querySelector('nav');
+      nav.style.display = navToggle.checked ? 'flex' : 'none';
+      nav.style.opacity = navToggle.checked ? '1' : '0';
+      nav.style.transform = navToggle.checked ? 'translateY(0)' : 'translateY(-10px)';
+    });
+  </script>
+</body>
+</html>
