@@ -1,4 +1,3 @@
-# junruizhanglab.github.io
 # Junrui's Structural Research Group
 
 Welcome to Junrui's Structural Research Group! Our lab is dedicated to advancing the field of structural engineering through cutting-edge research in the strengthening and retrofitting of civil infrastructure. We specialize in fiber-reinforced polymer (FRP) systems, advanced anchorage solutions, and the mechanics of bonded interfaces, particularly under seismic and static loading conditions.
