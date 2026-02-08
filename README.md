@@ -18,17 +18,17 @@ We focus on several key areas of structural engineering, with an emphasis on the
 
 ## Key Achievements
 
-### 2024: Seismic Performance Modeling
+### 2026-2028 — Seismic Performance Modeling
 
-We advanced the use of Finite Element Modeling (FEM) combined with AI-assisted prediction to simulate the retrofitting of RC structures under earthquake loading, providing engineers with powerful tools for performance analysis.
+Advanced simulations of EB-FRP retrofitted RC structures under earthquake loading using FEM and physics based prediction.
 
-### 2022: FRP Anchorage Behavior
+### 2021-2025 — Design Methods for Strengthening of RC Structures using EB-FRP Systems
 
-Our team performed large-scale testing on FRP anchorage systems and developed new models for composite anchorage mechanisms using carbon and aramid fibers, pushing the boundaries of FRP technology in structural applications.
+Large-scale testing and modeling of fibre anchored externally bonded CFRP systems strengthening on reinforced concrete structures.
 
-### 2021: Sustainable Strengthening Techniques
+### 2018-2021 — Bond Behaviour Between Rebar and UHPC
 
-We contributed to the development of low-impact, sustainable strengthening methods that use reusable or recyclable composite materials, minimizing the environmental footprint of retrofitting operations.
+Developed a custom user-defined element (UEL) to model the bond–slip behaviour between reinforcing steel and ultra-high-performance concrete (UHPC).
 
 ---
 
