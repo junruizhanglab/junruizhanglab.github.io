@@ -7,6 +7,7 @@
   <title>Page not found | Junrui Zhang</title>
   <script>
     // GitHub Pages serves this file at the original URL for retired pages.
+    if (location.pathname === '/Junrui_Zhang_CV.pdf') location.replace('/Junrui_Zhang_CV_print.pdf');
     const pages = new Map([
       ['/about.html', 'profile'],
       ['/members.html', 'profile'],
