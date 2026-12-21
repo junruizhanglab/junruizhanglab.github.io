@@ -7,7 +7,11 @@
   <title>Page not found | Junrui Zhang</title>
   <script>
     // GitHub Pages serves this file at the original URL for retired pages.
-    if (location.pathname === '/Junrui_Zhang_CV.pdf') location.replace('/Junrui_Zhang_CV_print.pdf');
+    const site = '/junruizhang.github.io/';
+    const path = location.pathname.slice(site.length - 1);
+    if (location.pathname.startsWith(site) && path === '/Junrui_Zhang_CV.pdf') {
+      location.replace(site + 'Junrui_Zhang_CV_print.pdf');
+    }
     const pages = new Map([
       ['/about.html', 'profile'],
       ['/members.html', 'profile'],
@@ -16,20 +20,20 @@
       ['/publications.html', 'publications'],
       ['/contact.html', 'contact']
     ]);
-    const section = pages.get(location.pathname);
-    if (section) location.replace('/#' + section);
+    const section = location.pathname.startsWith(site) ? pages.get(path) : undefined;
+    if (section) location.replace(site + '#' + section);
   </script>
   <style>
-    body { margin: 15vh auto; padding: 0 6%; max-width: 38rem; font: 1.125rem/1.6 system-ui, sans-serif; color: #142e2c; background: #f6f8f4; }
+    body { margin: 15vh auto; padding: 0 6%; max-width: 38rem; font: 1.125rem/1.6 system-ui, sans-serif; color: #102942; background: #faf7f1; }
     h1 { font: normal 3rem/1.1 Georgia, serif; }
-    a { color: #115e54; text-underline-offset: .2em; }
+    a { color: #00467f; text-underline-offset: .2em; }
   </style>
 </head>
 <body>
   <main>
     <h1>Page not found</h1>
     <p>My research, publications and CV are now on one page.</p>
-    <p><a href="/">Visit Junrui Zhang’s profile</a></p>
+    <p><a href="https://junruizhanglab.github.io/junruizhang.github.io/">Visit Junrui Zhang’s profile</a></p>
   </main>
 </body>
 </html>
