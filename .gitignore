@@ -1,0 +1,8 @@
+# Keep local records and working documents out of the published site.
+*.log
+*.ini
+visits.txt
+*.docx
+~$*
+.DS_Store
+Thumbs.db

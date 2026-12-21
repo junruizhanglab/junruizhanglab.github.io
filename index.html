@@ -1,1163 +1,186 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-NZ">
 <head>
-  <!-- Global Site Tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-25P89RPHYD"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-25P89RPHYD');
-  </script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Junrui's Lab</title>
-  <link rel="icon" type="image/x-icon" href="images/zlab6.png">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      background-color: #ffffff;
-      color: #222;
-      line-height: 1.6;
-      margin: 0;
-      padding: 0;
-    }
-
-    header {
-      background: lightgrey;
-      padding: 1rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 999;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    }
-
-    .header-title {
-      font-family: 'Georgia', 'Times New Roman', serif;
-      font-size: 1rem;
-      font-weight: bold;
-    }
-
-    .nav-toggle {
-      display: none;
-    }
-
-    .nav-toggle-label {
-      display: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-      color: #333;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      transition: opacity 0.3s ease-in-out;
-    }
-
-    nav a {
-      margin-left: 1rem;
-      text-decoration: none;
-      color: black;
-      font-weight: 600;
-      font-size: 1rem;
-    }
-
-    nav a:hover {
-      color: #1e90ff;
-    }
-
-    .widget-buttons {
-      display: inline-flex;
-      justify-content: flex-start;
-      gap: 0.6rem;
-      padding: 0.25rem 0.6rem;
-      background: rgba(0, 0, 0, 0.2);
-      border-radius: 30px;
-      z-index: 998;
-      position: absolute;
-      top: 0.9rem;
-      left: 0.9rem;
-    }
-
-    .widget-toggle {
-      background: #00bcd4;
-      color: white;
-      padding: 0.5rem 1.5rem;
-      border-radius: 25px;
-      border: none;
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 1rem;
-      transition: all 0.3s ease-in-out;
-      box-shadow: 0 0 0px rgba(255, 255, 255, 0);
-    }
-
-    .widget-toggle:hover {
-      transform: scale(1.08);
-      box-shadow: 0 4px 12px rgba(0, 188, 212, 0.4);
-    }
-
-    .news-widget-panel, .pub-widget-panel {
-      position: fixed;
-      top: 0;
-      right: -400px;
-      width: 400px;
-      height: 100%;
-      background: #f8f8f8;
-      box-shadow: -2px 0 5px rgba(0,0,0,0.2);
-      z-index: 1000;
-      transition: right 0.3s ease-in-out;
-      overflow-y: auto;
-      padding: 1rem;
-    }
-
-    .news-widget-panel.active, .pub-widget-panel.active {
-      right: 0;
-    }
-
-    .widget-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1rem;
-    }
-
-    .widget-header h2 {
-      font-size: 1.5rem;
-      color: #333;
-    }
-
-    .widget-close {
-      background: none;
-      border: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-      color: #333;
-    }
-
-    .widget-card {
-      background: white;
-      border-radius: 8px;
-      padding: 1rem;
-      margin-bottom: 1rem;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-      transition: transform 0.2s;
-    }
-
-    .widget-card:hover {
-      transform: translateY(-2px);
-    }
-
-    .widget-card .item-date {
-      font-size: 0.8rem;
-      color: #666;
-      margin-bottom: 0.5rem;
-    }
-
-    .widget-card h3 {
-      font-size: 1.1rem;
-      color: #00bcd4;
-      margin: 0 0 0.5rem;
-    }
-
-    .widget-card p {
-      font-size: 0.9rem;
-      color: #333;
-      margin: 0 0 0.5rem;
-    }
-
-    .widget-card a {
-      color: #ff5722;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 1rem;
-    }
-
-    .widget-card a:hover {
-      text-decoration: underline;
-    }
-
-    .view-all {
-      display: block;
-      text-align: center;
-      color: #00bcd4;
-      text-decoration: none;
-      font-weight: bold;
-      margin-top: 1rem;
-      font-size: 1rem;
-    }
-
-    .view-all:hover {
-      text-decoration: underline;
-    }
-
-    .widget-overlay {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0,0,0,0.3);
-      z-index: 999;
-    }
-
-    .widget-overlay.active {
-      display: block;
-    }
-
-    @media (max-width: 768px) {
-      header {
-        padding: 0.8rem 1rem;
-        flex-wrap: wrap;
-      }
-
-      .header-title {
-        font-size: 1.2rem;
-      }
-
-      .nav-toggle-label {
-        display: block;
-      }
-
-      nav {
-        display: none;
-        flex-direction: column;
-        align-items: flex-start;
-        background: #f8f8f8;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        padding: 1rem;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        opacity: 0;
-        z-index: 998;
-      }
-
-      nav a {
-        margin-left: 0;
-        margin-bottom: 1rem;
-        font-size: 1rem;
-        padding: 0.5rem 0;
-        width: 100%;
-        border-bottom: 1px solid #ddd;
-      }
-
-      nav a:last-child {
-        border-bottom: none;
-      }
-
-      .nav-toggle:checked ~ nav {
-        display: flex;
-        opacity: 1;
-      }
-
-      .widget-buttons {
-        padding: 0.25rem 1rem;
-        top: 0.5rem;
-        left: 1rem;
-      }
-
-      .widget-toggle {
-        padding: 0.6rem 1.2rem;
-        font-size: 0.9rem;
-      }
-
-      .news-widget-panel, .pub-widget-panel {
-        width: 100%;
-        right: -100%;
-      }
-
-      .news-widget-panel.active, .pub-widget-panel.active {
-        right: 0;
-      }
-
-      .widget-card h3 {
-        font-size: 1rem;
-      }
-
-      .widget-card p {
-        font-size: 0.85rem;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .header-title {
-        font-size: 1rem;
-      }
-
-      .widget-card .item-date {
-        font-size: 0.75rem;
-      }
-
-      .widget-card h3 {
-        font-size: 0.9rem;
-      }
-
-      .widget-card p {
-        font-size: 0.8rem;
-      }
-
-      .widget-toggle {
-        padding: 0.5rem 1rem;
-        font-size: 0.85rem;
-      }
-    }
-
-    .hero {
-      position: relative;
-      min-height: 90vh;
-      margin-top: 0rem;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-
-    @media (max-width: 768px) {
-      .hero {
-        min-height: calc(100vh - 60px);
-      }
-    }
-
-    .bg-layer {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-size: contain;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-color: white;
-      opacity: 0;
-      transition: opacity 1.5s ease-in-out;
-      z-index: 0;
-    }
-
-    .bg-layer.active {
-      opacity: 1;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-color: rgba(0, 0, 0, 0.3);
-      z-index: 1;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 100px;
-      background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #0b1c30);
-      z-index: 2;
-    }
-
-    .hero .content {
-      position: relative;
-      z-index: 3;
-      color: white;
-      padding: 2rem;
-    }
-
-    .hero h1 {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-    }
-
-    .hero p {
-      font-size: 1.2rem;
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    .buttons {
-      margin-top: 2rem;
-    }
-
-    .button-row {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      margin: 0.5rem 0;
-      flex-wrap: wrap;
-    }
-
-    .buttons a {
-      padding: 0.8rem 1.5rem;
-      border-radius: 25px;
-      text-decoration: none;
-      color: white;
-      font-weight: bold;
-      transition: all 0.3s ease-in-out;
-      box-shadow: 0 0 0px rgba(255, 255, 255, 0);
-    }
-
-    .buttons a:hover {
-      transform: scale(1.08);
-      box-shadow: 0 4px 12px rgba(0, 188, 212, 0.4);
-    }
-
-    .buttons a.orange:hover {
-      box-shadow: 0 4px 12px rgba(255, 87, 34, 0.4);
-    }
-
-    .blue {
-      background: #00bcd4;
-    }
-
-    .orange {
-      background: #ff5722;
-    }
-
-    .lab-footer {
-      background: #0b1c30;
-      color: white;
-      padding: 2rem 1rem;
-      font-size: 0.9rem;
-      margin-top: 0;
-      position: relative;
-      z-index: 1;
-    }
-
-    .footer-content {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-      border-bottom: 1px solid #1c3c5a;
-      padding-bottom: 2rem;
-    }
-
-    .footer-section {
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .footer-section h4 {
-      font-size: 1.1rem;
-      border-left: 3px solid #fdb714;
-      padding-left: 0.5rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .footer-section hr {
-      border: none;
-      height: 2px;
-      background-color: #fdb714;
-      width: 40px;
-      margin-bottom: 0.5rem;
-    }
-
-    .footer-section a {
-      color: #fdb714;
-      text-decoration: none;
-    }
-
-    .footer-section a:hover {
-      text-decoration: underline;
-    }
-
-    .qr-code-container {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .qr-code-item {
-      text-align: center;
-    }
-
-    .qr-code {
-      width: 100px;
-      cursor: pointer;
-      border: 2px solid #fff;
-      border-radius: 8px;
-      transition: transform 0.2s;
-    }
-
-    .qr-code:hover {
-      transform: scale(1.1);
-    }
-
-    .qr-code-error {
-      color: #ff6666;
-      font-size: 0.8rem;
-    }
-
-    .footer-form {
-      max-width: 800px;
-      margin: 2rem auto;
-      padding-top: 1rem;
-      border-top: 1px solid #1c3c5a;
-    }
-
-    .footer-form h4 {
-      margin-bottom: 1rem;
-      text-align: center;
-    }
-
-    .footer-form form {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .footer-form input,
-    .footer-form textarea {
-      padding: 0.6rem;
-      border: none;
-      border-radius: 4px;
-      font-size: 0.9rem;
-    }
-
-    .footer-form textarea {
-      height: 100px;
-    }
-
-    .footer-form button {
-      background: #fdb714;
-      color: #000;
-      font-weight: bold;
-      border: none;
-      padding: 0.8rem;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .footer-form button:hover {
-      background: #e0a500;
-    }
-
-    .footer-bottom {
-      max-width: 1200px;
-      margin: 1rem auto 0;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      font-size: 0.85rem;
-      color: #ccc;
-      padding-top: 1rem;
-      border-top: 1px solid #1c3c5a;
-    }
-
-    .footer-bottom a {
-      color: #ccc;
-      margin-left: 1rem;
-      text-decoration: none;
-    }
-
-    .popup {
-      display: none;
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: #fff;
-      color: #222;
-      padding: 2rem;
-      border-radius: 8px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.3);
-      z-index: 1000;
-      text-align: center;
-      max-width: 400px;
-      width: 90%;
-    }
-
-    .popup p {
-      margin-bottom: 1rem;
-    }
-
-    .popup button {
-      background: #fdb714;
-      color: #000;
-      border: none;
-      padding: 0.5rem 1rem;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-
-    .popup button:hover {
-      background: #e0a500;
-    }
-
-    .overlay {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0,0,0,0.5);
-      z-index: 999;
-    }
-
-    @media (max-width: 768px) {
-      .qr-code-container {
-        flex-direction: column;
-        gap: 0.5rem;
-      }
-    }
-
-    .visitor-counter {
-      text-align: center;
-      margin: 1rem 0 0rem 0; /* Adjusted negative margins to pull closer */
-      padding: 0.5rem;
-      background: #0b1c30;
-      border-radius: 4px;
-      color: white;
-      font-size: 0.5rem;
-    }
-    
-    .clustrmaps-container {
-      text-align: center;
-      /* Adjusted negative margins to pull closer */
-      /* Adjusted negative margins to pull closer */
-      /* Adjusted negative margins to pull closer */
-      /* Adjusted negative margins to pull closer */
-      margin: 1rem 0 -81rem 0; /* Adjusted negative margins to pull closer */
-      /* Adjusted negative margins to pull closer */
-      /* Adjusted negative margins to pull closer */
-      /* Adjusted negative margins to pull closer */
-      /* Adjusted negative margins to pull closer */
-      transform: scale(0.3);
-      transform-origin: top;
-      line-height: 0; /* Prevent text spacing */
-      font-size: 0; /* Prevent text spacing */
-    }
-        /* Mobile view adjustments */
-    @media (max-width: 768px) {
-      .clustrmaps-container {
-        transform: scale(0.9); /* Slightly smaller for mobile */
-        margin: 1rem 0rem 0; /* Adjusted negative margins to pull closer */
-      }
-    }
-    
-    @media (max-width: 480px) {
-      .clustrmaps-container {
-        transform: scale(0.9); /* Even smaller for very small screens */
-        margin: 1rem 0rem 0; /* Adjusted negative margins to pull closer */
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Junrui Zhang, Postdoctoral Research Fellow at the University of Auckland. Research on FRP bond, anchorage and seismic strengthening of reinforced concrete structures.">
+  <meta name="theme-color" content="#f7f8f4">
+  <title>Junrui Zhang, PhD | Structural Engineering</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/nav.js" defer></script>
 </head>
-<body>
-  <header>
-    <div><strong style="color: black;">Junrui's Lab</strong></div>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle" />
-    <label for="nav-toggle" class="nav-toggle-label">☰</label>
-    <nav>
-      <a href="index.html">HOME</a>
-      <a href="about.html">ABOUT</a>
-      <a href="news.html">LAB NEWS</a>
-      <a href="members.html">GROUP MEMBERS</a>
-      <a href="collab.html">COLLABORATION</a>
-      <a href="publications.html">PUBLICATIONS</a>
-      <a href="contact.html">CONTACT</a>
-    </nav>
+<body id="top">
+  <a class="skip" href="#profile">Skip to profile</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="cap" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6m3-1.5V16"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1.2 7.5H8V19H5.2Zm1.4-4.7a1.66 1.66 0 1 0 0 3.32 1.66 1.66 0 1 0 0-3.32Zm3.55 4.7V19H13v-4.7c0-1.5.45-2.45 1.8-2.45 1.45 0 1.55 1 1.55 2.45V19h2.85v-5.25c0-2.8-.9-4.5-3.52-4.5-1.26 0-2.2.57-2.77 1.5V9.5Z"/>
+    </symbol>
+  </svg>
+
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="assets/mark.svg" width="37" height="37" alt="">Junrui Zhang</a>
+      <nav aria-label="Main">
+        <a href="#profile" aria-current="location">Profile</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#background">Background</a>
+      </nav>
+      <a class="button" href="Junrui_Zhang_CV.pdf" download>
+        <svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download CV<span class="sr-only"> (PDF, two pages)</span>
+      </a>
+    </div>
   </header>
 
-  <section class="hero" id="hero">
-    <div class="widget-buttons">
-      <button class="widget-toggle" onclick="toggleWidgetPanel('news')" aria-label="Open News Widget">Latest News</button>
-      <button class="widget-toggle" onclick="toggleWidgetPanel('pub')" aria-label="Open Publications Widget">Recent Publications</button>
-    </div>
-    <div class="bg-layer" id="bg1" aria-hidden="true"></div>
-    <div class="bg-layer" id="bg2" aria-hidden="true"></div>
-    <div class="content">
-      <h1>Welcome to Junrui's Research Group</h1>
-      <p>The research group focuses on R&D-based structural strengthening and retrofitting using advanced composite systems. Its core activities include investigating FRP anchorage behavior, bond mechanics, and failure modeling under both seismic and static loading conditions.</p>
-      <div class="buttons">
-        <div class="button-row">
-          <a href="about.html" class="blue">ABOUT</a>
-          <a href="news.html" class="blue">LAB NEWS</a>
-          <a href="members.html" class="blue">GROUP MEMBERS</a>
+  <main>
+    <section id="profile" aria-labelledby="name" tabindex="-1">
+      <div class="wrap introduction">
+        <div class="identity">
+          <p class="subject">Structural engineering</p>
+          <h1 id="name">Junrui Zhang<span>, PhD</span></h1>
+          <p class="position">Postdoctoral Research Fellow</p>
+          <p class="institution">
+            <a href="https://profiles.auckland.ac.nz/junrui-zhang">University of Auckland<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
+            <span>New Zealand</span>
+          </p>
         </div>
-        <div class="button-row">
-          <a href="publications.html" class="orange">PUBLICATIONS</a>
-          <a href="collab.html" class="orange">COLLABORATION</a>
-          <a href="contact.html" class="orange">CONTACT</a>
+        <div class="portrait">
+          <img src="assets/images/junrui-zhang.webp" width="900" height="1000" alt="Junrui Zhang" fetchpriority="high">
         </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="widget-overlay" id="widget-overlay" onclick="closeAllWidgetPanels()"></div>
-  <div class="news-widget-panel" id="news-widget-panel">
-    <div class="widget-header">
-      <h2>Lab News</h2>
-      <button class="widget-close" onclick="toggleWidgetPanel('news')">×</button>
-    </div>
-    <div id="news-content"></div>
-    <a href="news.html" class="view-all">View All News</a>
-  </div>
-  <div class="pub-widget-panel" id="pub-widget-panel">
-    <div class="widget-header">
-     <h2>Publications</h2>
-      <button class="widget-close" onclick="toggleWidgetPanel('pub')">×</button>
-    </div>
-    <div id="pub-content"></div>
-    <a href="publications.html" class="view-all">View All Publications</a>
-  </div>
-
-  <footer class="lab-footer">
-    <div class="footer-content">
-      <div class="footer-section">
-        <h4 id="lab-title">Lab Overview</h4>
-        <hr />
-        <p id="lab-desc">Welcome to Zhang's Structural Research Group. We focus on advanced composite systems and structural retrofitting.</p>
-      </div>
-      <div class="footer-section">
-        <h4 id="contact-title">Contact</h4>
-        <hr />
-        <p id="contact-info">
-          📍 Faculty of Engineering and Design, Dept. Civil and Environmental Eng., University of Auckland<br />
-          📮 Zip: 1023<br />
-          📧 Email: <a href="mailto:junrui.zhang@auckland.ac.nz">junrui.zhang@auckland.ac.nz</a><br />
-          ☎ Phone: +64 0 21 027 50417
-        </p>
-      </div>
-      <div class="footer-section">
-        <h4 id="links-title">Links</h4>
-        <hr />
-        <p><a href="https://www.auckland.ac.nz/" target="_blank" id="unilink">University Homepage</a></p>
-        <p id="profile-link-en"><a href="https://profiles.auckland.ac.nz/junrui-zhang" target="_blank" id="unilink2">Junrui's Profile</a></p>
-        <p id="profile-link-zh" style="display: none;"><a href="https://baike.baidu.com/item/%E5%BC%A0%E5%B3%BB%E7%91%9E/65179052" target="_blank" id="unilink1">张峻瑞博士简介</a></p>
-        <p><a href="#" id="lang-toggle" onclick="toggleLanguage()">中文</a></p>
-      </div>
-      <div class="footer-section">
-        <h4>Connect with Us</h4>
-        <hr />
-        <div class="qr-code-container">
-          <div class="qr-code-item">
-            <img src="images/wechat.png" alt="WeChat QR" class="qr-code" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" onclick="enlargeQR('wechat')"/>
-            <p class="qr-code-error" style="display:none;">WeChat QR code failed to load.</p>
-            <p>WeChat</p>
-          </div>
-          <div class="qr-code-item">
-            <img src="images/linkedin.png" alt="LinkedIn QR" class="qr-code" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" onclick="enlargeQR('linkedin')"/>
-            <p class="qr-code-error" style="display:none;">LinkedIn QR code failed to load.</p>
-            <p>LinkedIn</p>
-          </div>
+        <div class="overview">
+          <p>I study how externally bonded fibre reinforced polymer (EB-FRP) systems strengthen existing concrete buildings. I combine large-scale tests with mechanics-based models to develop seismic retrofits for concrete floors.</p>
+          <ul class="connect" aria-label="Contact and academic profiles">
+            <li><a href="mailto:junrui.zhang@auckland.ac.nz"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Email</a></li>
+            <li><a href="https://scholar.google.com/citations?user=iOmg3CUAAAAJ&amp;hl=en"><svg class="icon" aria-hidden="true"><use href="#cap"/></svg>Google Scholar</a></li>
+            <li><a href="https://www.linkedin.com/in/junrui-zhang-jz117/"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a></li>
+          </ul>
         </div>
       </div>
+    </section>
+
+    <section id="research" class="wrap section" aria-labelledby="topics">
+      <div class="section-head"><h2 id="topics">Research</h2></div>
+      <div class="studies">
+        <article>
+          <img src="assets/images/anchored-frp.webp" width="950" height="445" alt="FRP ties and fibre anchors on a hollow-core concrete floor slab">
+          <h3>Bond and anchorage</h3>
+          <p>Our review of 174 studies found that only 96 of 3,908 tests used multiple anchors. I study how these anchors share the load as FRP debonds.</p>
+          <a href="https://doi.org/10.3390/polym18131598">Systematic review<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
+        </article>
+        <article>
+          <img src="assets/images/wall-to-diaphragm.webp" width="833" height="569" alt="Cutaway of a concrete wall connected to a floor diaphragm with anchored FRP">
+          <h3>Seismic strengthening</h3>
+          <p>I test full-scale floor slabs under cyclic tension and compression to measure how steel–FRP plate anchors affect strength and deformation.</p>
+          <a href="https://hdl.handle.net/2292/75109">Wall-to-diaphragm connections<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
+        </article>
+        <article>
+          <img src="assets/images/beam-column-joint.webp" width="782" height="450" alt="Concrete beams and a column with external FRP reinforcement and exposed internal steel">
+          <h3>Modelling and design</h3>
+          <p>I developed models to predict when fibre anchors fail and how far an FRP strip slips relative to the concrete as the load increases.</p>
+          <a href="https://doi.org/10.1016/j.cscm.2025.e05435">Load–slip model<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
+        </article>
+      </div>
+    </section>
+
+    <section id="publications" class="section" aria-labelledby="papers">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="papers">Selected publications</h2>
+          <a href="https://scholar.google.com/citations?user=iOmg3CUAAAAJ&amp;hl=en">All publications on Google Scholar<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+        <ol class="papers">
+          <li>
+            <a href="https://doi.org/10.1061/JCCOF2.CCENG-5513">
+              <time datetime="2026">2026</time>
+              <div>
+                <h3>Behavior and Predictive Model of Large-Scale Externally Bonded FRP Strips Anchored to Reinforced Concrete Structures</h3>
+                <p>J. Zhang et al. <cite>Journal of Composites for Construction</cite>, 30(3), 04026009</p>
+              </div>
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://doi.org/10.1061/JCCOF2.CCENG-5514">
+              <time datetime="2026">2026</time>
+              <div>
+                <h3>Unified Strength Model for FRP Anchors under Pullout and Concrete-Related Failure Modes</h3>
+                <p>J. Zhang et al. <cite>Journal of Composites for Construction</cite>, 30(3), 04026012</p>
+              </div>
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://doi.org/10.3390/polym18131598">
+              <time datetime="2026">2026</time>
+              <div>
+                <h3>A Systematic Review of Anchored and Unanchored EB-FRP Systems for Tension Strengthening of Concrete Structures</h3>
+                <p>J. Zhang et al. <cite>Polymers</cite>, 18(13), 1598</p>
+              </div>
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://doi.org/10.1016/j.cscm.2025.e05435">
+              <time datetime="2025">2025</time>
+              <div>
+                <h3>Semi-empirical model for load-slip response of externally bonded FRP strengthened reinforced concrete structures</h3>
+                <p>J. Zhang et al. <cite>Case Studies in Construction Materials</cite>, 23, e05435</p>
+              </div>
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="background" class="wrap section" aria-labelledby="background-heading">
+      <div class="section-head">
+        <h2 id="background-heading">Background</h2>
+        <a href="Junrui_Zhang_CV.pdf">View CV (PDF)<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <div class="background-grid">
+        <div>
+          <h3>Education</h3>
+          <dl class="degrees">
+            <div>
+              <dt>PhD in Civil Engineering</dt>
+              <dd><time datetime="2026">2026</time>University of Auckland</dd>
+              <dd><a href="https://hdl.handle.net/2292/74775">Doctoral thesis<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></dd>
+            </div>
+            <div>
+              <dt>MEng in Structural Engineering</dt>
+              <dd><time datetime="2021">2021</time>Lanzhou University</dd>
+            </div>
+            <div>
+              <dt>BE in Civil Engineering</dt>
+              <dd><time datetime="2016">2016</time>Kunming University of Science and Technology</dd>
+            </div>
+          </dl>
+        </div>
+        <div>
+          <h3>Funding, teaching and service</h3>
+          <p>In 2026, I received a Te Hiranga Rū QuakeCoRE Early Career Researcher Proposal Development Grant as principal investigator.</p>
+          <p>I taught structural engineering and co-supervised Honours projects at the University of Auckland. In 2026, I gave guest lectures on FRP strengthening at Virginia Tech.</p>
+          <p>I serve on the Early Career Editorial Board of <a href="https://link.springer.com/journal/44602"><cite>Cold Regions Infrastructure and Mobility</cite><svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Contact</h2>
+        <a class="address" href="mailto:junrui.zhang@auckland.ac.nz">junrui.zhang@auckland.ac.nz<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <p>Department of Civil and Environmental Engineering<br>University of Auckland, New Zealand</p>
+      <a class="back" href="#top">Back to top<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
     </div>
-
-<!-- ClustrMaps Widget -->
-    <div class="clustrmaps-container">
-      <script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=JU1T9KR-iYjSN2kIA9cutwSB9aIr-WfShrWQWqrm3Nk"></script>
-    </div>
-
-
-    <div class="visitor-counter" id="visitor-counter">
-        <!--Total Site Visits: -->
-        <span id="visit-count"></span>
-        <span id="visitor-location"></span>
-    </div>
-
-
-    <div class="footer-form">
-      <h4 id="form-title">Quick Contact</h4>
-      <form id="quick-contact-form" action="https://formcarry.com/s/yBpdJJ4mRdh" method="POST">
-        <input type="text" name="name" placeholder="Your Name" required />
-        <input type="email" name="email" placeholder="Your Email" required />
-        <textarea name="message" placeholder="Your Message" required></textarea>
-        <button type="submit">Send</button>
-      </form>
-    </div>
-
-
-    <div class="footer-bottom">
-      <p>© 2025 Junrui's Structural Research Group</p>
-      <p><a href="#">Main Site</a> | <a href="#" onclick="toggleLanguage()">EN / 中文</a></p>
-    </div>
-
   </footer>
-
-  <div class="overlay" id="popup-overlay"></div>
-  <div class="popup" id="submission-popup">
-    <p>Your message has been sent successfully! Junrui's Lab will get back to you within 6 working days.</p>
-    <button onclick="closePopup()">OK</button>
-  </div>
-
-  <script>
-    const images = [
-      'images/bg1.jpg',
-      'images/bg2.jpg',
-      'images/bg3.jpg',
-      'images/po11.jpg',
-      'images/bg17.jpg',
-      'images/po22.jpg',
-      'images/bg19.jpg',
-      'images/po33.jpg',
-      'images/bg4.jpg',
-      'images/bg5.jpg',
-      'images/bg20.jpg',
-      'images/bg6.jpg',
-      'images/bg12.jpg',
-      'images/bg13.jpg',
-      'images/bg14.jpg',
-      'images/bg18.jpg',
-      'images/bg15.jpg',
-      'images/bg7.jpg',
-      'images/bg8.jpg',
-      'images/bg9.jpg',
-      'images/bg10.jpg',
-      'images/bg11.jpg',
-      'images/bg16.jpg',
-      'images/bg21.jpg',
-      'images/bg22.jpg',
-      'images/bg23.jpg',
-      'images/bg24.jpg',
-      'images/bg25.jpg',
-      'images/bg26.jpg',
-      'images/bg27.jpg',
-      'images/bg28.jpg',
-    ];
-
-    const bg1 = document.getElementById('bg1');
-    const bg2 = document.getElementById('bg2');
-    let index = 0;
-    let showingBg1 = true;
-    let failedImages = new Set();
-
-    function preloadImages() {
-      console.log('Preloading background images...');
-      images.forEach((src, i) => {
-        const img = new Image();
-        img.src = src;
-        img.onload = () => console.log(`Image ${src} loaded successfully`);
-        img.onerror = () => {
-          console.error(`Failed to load image ${src}`);
-          failedImages.add(src);
-        };
-      });
-    }
-
-    function crossfadeBackground() {
-      const availableImages = images.filter((img) => !failedImages.has(img));
-      if (availableImages.length === 0) {
-        console.warn('No background images available. Stopping animation.');
-        bg1.style.backgroundImage = 'none';
-        bg2.style.backgroundImage = 'none';
-        clearInterval(backgroundInterval);
-        return;
-      }
-
-      const nextImage = availableImages[index % availableImages.length];
-      console.log(`Attempting to load background image: ${nextImage}`);
-
-      const img = new Image();
-      img.src = nextImage;
-      img.onload = () => {
-        console.log(`Successfully loaded ${nextImage}`);
-        if (showingBg1) {
-          bg1.style.backgroundImage = `url('${nextImage}')`;
-          bg1.classList.add('active');
-          bg2.classList.remove('active');
-        } else {
-          bg2.style.backgroundImage = `url('${nextImage}')`;
-          bg2.classList.add('active');
-          bg1.classList.remove('active');
-        }
-        showingBg1 = !showingBg1;
-        index++;
-      };
-      img.onerror = () => {
-        console.error(`Failed to load image: ${nextImage}`);
-        failedImages.add(nextImage);
-        index++;
-        crossfadeBackground();
-      };
-    }
-
-    preloadImages();
-    crossfadeBackground();
-    const backgroundInterval = setInterval(crossfadeBackground, 2000);
-
-    let isEnglish = true;
-    function toggleLanguage() {
-      const en = {
-        'lab-title': 'Lab Overview',
-        'lab-desc': 'Welcome to Junrui\'s Structural Research Group at the University of Auckland. We focus on advanced composite systems and structural retrofitting.',
-        'contact-title': 'Contact',
-        'contact-info': `📍 Faculty of Engineering and Design, Dept. Civil and Environmental Eng., University of Auckland<br />📮 Zip: 1023<br />📧 Email: <a href="mailto:junrui.zhang@auckland.ac.nz">junrui.zhang@auckland.ac.nz</a><br />☎ Phone: +64 0 21 027 50417`,
-        'links-title': 'Links',
-        'unilink': 'University Homepage',
-        'form-title': 'Quick Contact',
-        'lang-toggle': '中文'
-      };
-
-      const zh = {
-        'lab-title': '实验室简介',
-        'lab-desc': '欢迎访问奥克兰大学张峻瑞博士结构科研团队，致力于复合材料系统与钢筋混凝土结构加固改造研究。',
-        'contact-title': '联系方式',
-        'contact-info': '📍 奥克兰大学工程与设计学院<br />📮 邮编：1023<br />📧 邮箱：<a href="mailto:junrui.zhang@auckland.ac.nz">junrui.zhang@auckland.ac.nz</a><br />☎ 电话：+64 0 21 027 50417',
-        'links-title': '相关链接',
-        'unilink': '奥克兰大学主页',
-        'form-title': '快速联系',
-        'lang-toggle': 'English'
-      };
-
-      const current = isEnglish ? zh : en;
-      for (let key in current) {
-        document.getElementById(key).innerHTML = current[key];
-      }
-
-      if (isEnglish) {
-        document.getElementById('profile-link-en').style.display = 'none';
-        document.getElementById('profile-link-zh').style.display = 'block';
-      } else {
-        document.getElementById('profile-link-en').style.display = 'block';
-        document.getElementById('profile-link-zh').style.display = 'none';
-      }
-
-      isEnglish = !isEnglish;
-    }
-
-    function enlargeQR(type) {
-      const img = document.querySelector(`.qr-code[alt="${type === 'wechat' ? 'WeChat' : 'LinkedIn'} QR"]`);
-      if (img) {
-        img.style.transform = 'scale(1.8)';
-        setTimeout(() => {
-          img.style.transform = 'scale(1)';
-        }, 2000);
-      } else {
-        console.error(`QR code image for ${type} not found.`);
-      }
-    }
-
-    document.getElementById('quick-contact-form').addEventListener('submit', function(event) {
-      event.preventDefault();
-      const form = event.target;
-      const formData = new FormData(form);
-      fetch(form.action, {
-        method: 'POST',
-        body: formData,
-        headers: {
-          'Accept': 'application/json'
-        }
-      })
-      .then(response => response.json())
-      .then(data => {
-        if (data.code === 200) {
-          showPopup();
-          form.reset();
-        } else {
-          alert(`Form submission failed: ${data.message || 'Unknown error. Please try again.'}`);
-        }
-      })
-      .catch(error => {
-        console.error('Form submission error:', error);
-        alert('Network error: Unable to submit the form. Please check your internet connection and try again.');
-      });
-    });
-
-    function showPopup() {
-      document.getElementById('submission-popup').style.display = 'block';
-      document.getElementById('popup-overlay').style.display = 'block';
-    }
-
-    function closePopup() {
-      document.getElementById('submission-popup').style.display = 'none';
-      document.getElementById('popup-overlay').style.display = 'none';
-    }
-
-    document.querySelectorAll('nav a').forEach(link => {
-      link.addEventListener('click', () => {
-        document.getElementById('nav-toggle').checked = false;
-      });
-    });
-
-    function toggleWidgetPanel(type) {
-      const newsPanel = document.getElementById('news-widget-panel');
-      const pubPanel = document.getElementById('pub-widget-panel');
-      const overlay = document.getElementById('widget-overlay');
-      const panel = type === 'news' ? newsPanel : pubPanel;
-      const otherPanel = type === 'news' ? pubPanel : newsPanel;
-      const isActive = panel.classList.toggle('active');
-      otherPanel.classList.remove('active');
-      overlay.classList.toggle('active', isActive);
-    }
-
-    function closeAllWidgetPanels() {
-      document.getElementById('news-widget-panel').classList.remove('active');
-      document.getElementById('pub-widget-panel').classList.remove('active');
-      document.getElementById('widget-overlay').classList.remove('active');
-    }
-
-    function fetchNews() {
-      fetch('news.html')
-        .then(response => {
-          if (!response.ok) throw new Error('Failed to load news.html');
-          return response.text();
-        })
-        .then(data => {
-          const parser = new DOMParser();
-          const doc = parser.parseFromString(data, 'text/html');
-          const newsItems = Array.from(doc.querySelectorAll('.timeline-item')).slice(0, 5);
-          const newsContent = document.getElementById('news-content');
-          newsContent.innerHTML = '';
-          if (newsItems.length === 0) {
-            newsContent.innerHTML = '<p>No news available at the moment.</p>';
-            return;
-          }
-          newsItems.forEach(item => {
-            const date = item.querySelector('.news-date')?.textContent || 'No Date';
-            const content = item.querySelector('.news-content');
-            const title = content?.querySelector('h3')?.textContent || 'No Title';
-            const desc = content?.querySelector('p')?.textContent || 'No Description';
-            const newsCard = `
-              <div class="widget-card">
-                <div class="item-date">${date}</div>
-                <h3>${title}</h3>
-                <p>${desc}</p>
-                <a href="news.html">Read More</a>
-              </div>
-            `;
-            newsContent.insertAdjacentHTML('beforeend', newsCard);
-          });
-        })
-        .catch(error => {
-          console.error('Error fetching news:', error);
-          document.getElementById('news-content').innerHTML = '<p>Error loading news. Please try again later.</p>';
-        });
-    }
-
-    function fetchPublications() {
-      fetch('publications.html')
-        .then(response => {
-          if (!response.ok) throw new Error('Failed to load publications.html');
-          return response.text();
-        })
-        .then(data => {
-          const parser = new DOMParser();
-          const doc = parser.parseFromString(data, 'text/html');
-          const pubItems = Array.from(doc.querySelectorAll('.pub-card')).slice(0, 5);
-          const pubContent = document.getElementById('pub-content');
-          pubContent.innerHTML = '';
-          if (pubItems.length === 0) {
-            pubContent.innerHTML = '<p>No publications available at the moment.</p>';
-            return;
-          }
-          pubItems.forEach(item => {
-            const date = item.querySelector('.pub-meta')?.textContent || 'No Date';
-            const title = item.querySelector('.pub-title')?.textContent || 'No Title';
-            const authors = item.querySelector('.pub-authors')?.textContent || 'No Authors';
-            const link = item.href || '#';
-            const pubCard = `
-              <div class="widget-card">
-                <div class="item-date">${date}</div>
-                <h3>${title}</h3>
-                <p>${authors}</p>
-                <a href="${link}" target="_blank">Read More</a>
-              </div>
-            `;
-            pubContent.insertAdjacentHTML('beforeend', pubCard);
-          });
-        })
-        .catch(error => {
-          console.error('Error fetching publications:', error);
-          document.getElementById('pub-content').innerHTML = '<p>Error loading publications. Please try again later.</p>';
-        });
-    }
-
-    function updateVisitorCounter() {
-    fetch('counter.php')
-        .then(response => {
-            if (!response.ok) throw new Error('Failed to fetch visit count');
-            return response.text();
-        })
-        .then(count => {
-            document.getElementById('visit-count').textContent = `Total Visits: ${count}`;
-        })
-        .catch(error => {
-            console.error('Error fetching visit count:', error);
-            document.getElementById('visit-count').textContent = 'Error';
-        });
-}
-
-    function fetchVisitorLocation() {
-        fetch('https://ipapi.co/json/')
-            .then(response => {
-                if (!response.ok) throw new Error('Failed to fetch location');
-                return response.json();
-            })
-            .then(data => {
-                const location = `${data.city || 'Unknown'}, ${data.region || 'Unknown'}, ${data.country_name || 'Unknown'}`;
-                const ip = data.ip || 'Unknown';
-                // Display location and IP with custom timestamp format
-                const timestamp = new Date().toISOString().replace('T', ' ').split('.')[0]; // Remove T, keep only seconds
-                // const timestamp = new Date().toISOString().replace('T', ' ').replace('Z', '');
-                document.getElementById('visitor-location').textContent = ` | Visited: ${timestamp} | Location: ${location} | IP: ${ip}`;
-                // Log visit with location and IP
-                logVisit(location, ip);
-            })
-            .catch(error => {
-                console.error('Error fetching location:', error);
-                const timestamp = new Date().toISOString().replace('T', ' ').split('.')[0];
-                document.getElementById('visitor-location').textContent = ` | Visited: ${timestamp} | Location: Unavailable | IP: Unavailable`;
-                // Log visit without location or IP
-                logVisit('Unavailable', 'Unavailable');
-            });
-    }
-
-    function logVisit(location, ip) {
-        // Format timestamp without 'T', removing milliseconds for cleaner output
-        const timestamp = new Date().toISOString().replace('T', ' ').split('.')[0];
-        const payload = { timestamp, location, ip };
-        console.log('Sending visit data:', payload); // Debug: Log payload
-        fetch('log_visits.php', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        })
-            .then(response => {
-                console.log('Response status:', response.status); // Debug: Log status
-                if (!response.ok) {
-                    throw new Error(`Failed to log visit: ${response.statusText}`);
-                }
-                return response.json();
-            })
-            .then(data => {
-                console.log('Log response:', data); // Debug: Log server response
-            })
-            .catch(error => {
-                console.error('Error logging visit:', error);
-                document.getElementById('visitor-location').textContent += ` | Error logging visit`;
-            });
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-        fetchNews();
-        fetchPublications();
-        updateVisitorCounter();
-        fetchVisitorLocation();
-    });
-  </script>
 </body>
 </html>

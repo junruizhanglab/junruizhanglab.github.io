@@ -1,90 +1,15 @@
-# Junrui's Structural Research Group
+# Junrui Zhang, PhD
 
-Welcome to Junrui's Structural Research Group! Our lab is dedicated to advancing the field of structural engineering through cutting-edge research in the strengthening and retrofitting of civil infrastructure. We specialize in fiber-reinforced polymer (FRP) systems, advanced anchorage solutions, and the mechanics of bonded interfaces, particularly under seismic and static loading conditions.
+[Academic profile](https://junruizhanglab.github.io/) of Junrui Zhang, Postdoctoral Research Fellow in Civil and Environmental Engineering at the University of Auckland.
 
-Our mission is to develop innovative and sustainable solutions for enhancing the resilience of civil structures, ensuring that the built environment can withstand both everyday and extreme loads, such as those caused by earthquakes.
+## Maintaining the site
 
----
+Open `index.html` directly in a browser to preview the site. GitHub Pages can serve these static files from the repository root without a build step.
 
-## Research Focus
+- Edit [index.html](index.html) to update the profile, research, selected publications, education and contact details.
+- Replace [Junrui_Zhang_CV.pdf](Junrui_Zhang_CV.pdf) with a public PDF using the same filename. Both CV links use that file. If the page count changes, update the accessible description of the download.
+- Keep working documents, personal contact information and unpublished material outside the repository.
+- [assets](assets/) contains the styles, navigation script, illustrations, portrait and local fonts. The font licences are in [assets/fonts](assets/fonts/).
+- [404.html](404.html) directs visitors with old page bookmarks to the corresponding section on GitHub Pages.
 
-We focus on several key areas of structural engineering, with an emphasis on the use of FRP systems for reinforcing existing structures. Our major research topics include:
-
-* **FRP Anchorage Behavior**: Investigating the behavior of composite anchorage mechanisms, particularly with carbon and aramid-based FRP systems, and their performance under seismic loading.
-* **Bond Mechanics**: Understanding the interfacial behavior between FRP systems and reinforced concrete, with a focus on debonding and failure mechanisms.
-* **Seismic Strengthening**: Developing new strategies for the seismic retrofitting of reinforced concrete (RC) structures using FRP materials, including both large-scale testing and advanced simulation techniques.
-
----
-
-## Key Achievements
-
-### 2026-2028 — Seismic Performance Modeling
-
-Advanced simulations of EB-FRP retrofitted RC structures under earthquake loading using FEM and physics based prediction.
-
-### 2021-2025 — Design Methods for Strengthening of RC Structures using EB-FRP Systems
-
-Large-scale testing and modeling of fibre anchored externally bonded CFRP systems strengthening on reinforced concrete structures.
-
-### 2018-2021 — Bond Behaviour Between Rebar and UHPC
-
-Developed a custom user-defined element (UEL) to model the bond–slip behaviour between reinforcing steel and ultra-high-performance concrete (UHPC).
-
----
-
-## About Junrui Zhang
-
-Dr. Junrui Zhang, the lead researcher of this lab, is a seasoned researcher and R&D engineer specializing in seismic strengthening with CFRP (carbon fiber-reinforced polymer) and the interfacial behavior of FRP-concrete systems. With international research experience spanning China, the U.S., and New Zealand, Dr. Zhang’s work bridges theoretical research and practical engineering solutions, helping to shape updated design guidelines for structural resilience.
-
-Dr. Zhang completed his PhD on the large-scale use of FRP systems for tension strengthening in reinforced concrete structures. He also regularly contributes to structural engineering research through his academic publications, conference presentations, and collaborations with industry partners.
-
----
-
-## Latest [Lab News](https://junruizhanglab.online/news.html)
-
-* **October 18, 2025**: Junrui Zhang publishes a paper on FRP strengthening models in *Case Studies in Construction Materials*, presenting a semi-empirical bond-slip model for externally bonded FRP strengthened reinforced concrete structures.
-
-* **October 15, 2025**: Junrui and the University of Auckland research team presented their work at the Concrete NZ Conference 2025, highlighting innovations in cementitious replacement materials and seismic-resistant composite joints.
-
-* **October 14, 2025**: Junrui successfully submitted his PhD thesis on *Large-Scale Externally Bonded Fibre-Reinforced Polymer Systems for Tension Strengthening of Reinforced Concrete Structures with and without Fibre Anchors*.
-
----
-
-## Recent Publications
-
-1. **December 2025**: *Semi-Empirical Model for Load-Slip Response of Externally Bonded FRP Strengthened Reinforced Concrete Structures* (Case Studies in Construction Materials)
-
-2. **September 2025**: *Seismic Strengthening of Reinforced Concrete (RC) Diaphragms with Carbon Fibre Materials (CFRP)* (QuakeCoRE Annual Meeting Poster)
-
-3. **September 2025**: *Behavior and Predictive Model of Externally Bonded FRP Strips Anchored to Reinforced Concrete* (Composite Structures Preprint)
-
-4. **July 2025**: *Unified Strength Model for FRP Anchors Under Pullout and Concrete-Related Failure Modes* (Composite Structures Preprint)
-
-5. **April 2025**: *Experimental Investigation and Analytical Modelling for Interfacial Behaviour of Fibre Anchored EB-FRP Systems Strengthening on RC Structures* (NZSEE Conference Poster)
-
-For a full list of publications, visit the [Publications page](https://junruizhanglab.online/publications.html).
-
----
-
-## Contact Information
-
-We welcome collaboration opportunities and inquiries into our research. Please feel free to get in touch with us for any questions or further details.
-
-* **Department**: Civil and Environmental Engineering, University of Auckland
-* **Email**: [junrui.zhang@auckland.ac.nz](mailto:junrui.zhang@auckland.ac.nz)
-* **Phone**: +64 21 027 50417
-* **Office**: Faculty of Engineering and Design, University of Auckland, 1023, New Zealand
-
----
-
-## Connect with Us
-
-* **LinkedIn**: [Junrui Zhang](https://www.linkedin.com/in/junrui-zhang-jz117/)
-* **WeChat**: Scan QR for updates and research discussions.
-
----
-
-Thank you for visiting Junrui's Structural Research Group. We are committed to pushing the frontiers of structural engineering through innovation, collaboration, and a focus on sustainability.
-
-For more details, please visit our [Main Website](https://junruizhanglab.online/index.html).
-
+The main page works without JavaScript. JavaScript highlights the current section and redirects legacy bookmarks. No visitor tracking, remote fonts or server-side scripts are used.

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" fill="none" stroke="#63998d" stroke-width=".95" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".22" stop-color="white"/></linearGradient>
+    <mask id="extent"><path fill="url(#fade)" d="M0 0H800V620H0z"/></mask>
+    <g id="floor">
+      <path d="M-30 224 570 0l300 126M-30 231 570 7l300 126M-30 241 570 17l300 126"/>
+      <path d="M-30 260 570 36l300 126M-30 252 570 28l300 126" stroke-width=".6"/>
+      <path d="m570 17-39 15 300 126M720 80 120 304M420 73l300 126M270 129l300 126M120 185l300 126" opacity=".58"/>
+      <path d="M561 20v101l9 4 9-4V20l-9-3zM570 17v108m141-42v101l9 4 9-4V83m-9-3v108M411 76v101l9 4 9-4V76m-9-3v108M261 132v101l9 4 9-4V132m-9-3v108M111 188v101l9 4 9-4V188m-9-3v108"/>
+    </g>
+  </defs>
+  <g mask="url(#extent)">
+    <g stroke-width=".7" stroke-dasharray="9 5 2 5">
+      <path d="M570 0v620M420 0v620M720 0v620M120 0v620M270 0v620M-30 229 640-21M495 0l375 157M-30 285 720 5M-30 341 828 21"/>
+    </g>
+    <g transform="translate(0 113)">
+      <use href="#floor"/>
+      <use href="#floor" y="119"/>
+      <use href="#floor" y="238"/>
+      <use href="#floor" y="357"/>
+      <use href="#floor" y="476"/>
+      <path d="M0 121 300 247M120 77l300 126M270 21l300 126M420-35l300 126M562-94l300 126M-30 168 570-56" opacity=".65"/>
+      <path d="M409 11v-23m22 15L409-6l170-64m-14 7 10-13m-10 13v47m-145 7V41M576-65l160 67m-10-10-13 9m7-3v50"/>
+    </g>
+  </g>
+</svg>
