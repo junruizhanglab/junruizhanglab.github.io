@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex">
   <title>Page not found | Junrui Zhang</title>
   <script>
@@ -26,6 +27,11 @@
     body { margin: 15vh auto; padding: 0 6%; max-width: 38rem; font: 1.125rem/1.6 system-ui, sans-serif; color: #102942; background: #fcfaf6; }
     h1 { font: normal 3rem/1.1 Georgia, serif; }
     a { color: #00467f; text-underline-offset: .2em; }
+    @media screen and (prefers-color-scheme: dark) {
+      :root { color: #edf2f8; background: #141c27; }
+      body { color: inherit; }
+      a { color: #a6d2fb; }
+    }
   </style>
 </head>
 <body>
