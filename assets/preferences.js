@@ -18,24 +18,16 @@
     }
   }
 
-  const savedTheme = readPreference('site-appearance');
-  let appearance = ['light', 'dark'].includes(savedTheme) ? savedTheme : 'system';
-
-  function applyAppearance() {
-    if (appearance === 'system') {
-      delete root.dataset.theme;
-      themeColor.media = 'not all';
-    } else {
-      root.dataset.theme = appearance;
-      themeColor.content = appearance === 'dark' ? '#141c27' : '#fcfaf6';
-      themeColor.media = 'all';
-    }
+  function applyAppearance(appearance) {
+    root.dataset.theme = appearance;
+    themeColor.content = appearance === 'dark' ? '#141c27' : '#fcfaf6';
   }
 
-  applyAppearance();
+  applyAppearance(readPreference('site-appearance') === 'dark' ? 'dark' : 'light');
 
   document.addEventListener('DOMContentLoaded', () => {
     const panel = document.querySelector('.preferences');
+    if (!panel) return;
     const summary = panel.querySelector('summary');
     const languageSelect = document.querySelector('#language');
     const appearanceSelect = document.querySelector('#appearance');
@@ -66,7 +58,7 @@
     }
 
     applyLanguage(readPreference('site-language') === 'zh' ? 'zh' : 'en');
-    appearanceSelect.value = appearance;
+    appearanceSelect.value = root.dataset.theme;
     panel.hidden = false;
 
     languageSelect.addEventListener('change', () => {
@@ -74,9 +66,8 @@
       savePreference('site-language', languageSelect.value);
     });
     appearanceSelect.addEventListener('change', () => {
-      appearance = appearanceSelect.value;
-      applyAppearance();
-      savePreference('site-appearance', appearance);
+      applyAppearance(appearanceSelect.value);
+      savePreference('site-appearance', appearanceSelect.value);
     });
     document.addEventListener('click', event => {
       if (!panel.contains(event.target)) panel.open = false;
