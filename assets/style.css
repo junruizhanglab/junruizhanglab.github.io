@@ -232,17 +232,14 @@ footer p { font-size: .94rem; flex: 0 0 100%; order: 1; }
   .experience { margin-top: 0; padding: .2rem 0 0 clamp(1.55rem, 2.6vw, 2.6rem); border-top: 0; border-left: 1px solid var(--rule); }
   .experience .section-head { margin-bottom: 1.25rem; }
   .experience h2 { font-size: 2.45rem; }
-  .studies { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .studies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.55rem; }
   .studies article { display: flex; flex-direction: column; gap: 1rem; padding: 0 clamp(1.25rem, 2.3vw, 2.3rem); }
-  .studies article:first-child { padding-left: 0; }
-  .studies article:last-child { padding-right: 0; }
   .studies article + article { border-top: 0; border-left: 1px solid var(--rule); }
+  .studies article:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .studies article:nth-child(even) { padding-right: 0; }
+  .studies article:nth-child(n+3) { border-top: 1px solid var(--rule); padding-top: 1.55rem; }
   .studies img { height: 10rem; }
   .study-copy { width: 100%; }
-  #postdoctoral-research .studies { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.55rem; }
-  #postdoctoral-research article:nth-child(odd) { border-left: 0; padding-left: 0; }
-  #postdoctoral-research article:nth-child(even) { padding-right: 0; }
-  #postdoctoral-research article:nth-child(n+3) { border-top: 1px solid var(--rule); padding-top: 1.55rem; }
   .papers a { grid-template-columns: 4rem minmax(0, 1fr) auto; gap: .4rem 1.5rem; }
   .background-grid { column-gap: 4rem; }
 }
