@@ -7,24 +7,23 @@
   <title>Page not found | Junrui Zhang</title>
   <script>
     // GitHub Pages serves this file at the original URL for retired pages.
-    const site = '/junruizhang.github.io/';
-    const path = location.pathname.slice(site.length - 1);
-    if (location.pathname.startsWith(site) && path === '/Junrui_Zhang_CV.pdf') {
-      location.replace(site + 'Junrui_Zhang_CV_print.pdf');
-    }
-    const pages = new Map([
-      ['/about.html', 'profile'],
-      ['/members.html', 'profile'],
-      ['/collab.html', 'research'],
-      ['/news.html', 'background'],
-      ['/publications.html', 'publications'],
-      ['/contact.html', 'contact']
+    const path = location.pathname
+      .replace(/^\/(?:junruizhang\.github\.io|junruizhanglab\.github\.io-)(?=\/|$)/, '') || '/';
+    const destinations = new Map([
+      ['/Junrui_Zhang_CV.pdf', '/Junrui_Zhang_CV_print.pdf'],
+      ['/Junrui_Zhang_CV_print.pdf', '/Junrui_Zhang_CV_print.pdf'],
+      ['/about.html', '/#profile'],
+      ['/members.html', '/#profile'],
+      ['/collab.html', '/#research'],
+      ['/news.html', '/#news'],
+      ['/publications.html', '/#publications'],
+      ['/contact.html', '/#contact']
     ]);
-    const section = location.pathname.startsWith(site) ? pages.get(path) : undefined;
-    if (section) location.replace(site + '#' + section);
+    const destination = path === '/' || path === '/index.html' ? '/' + location.hash : destinations.get(path);
+    if (destination && destination !== location.pathname + location.hash) location.replace(destination);
   </script>
   <style>
-    body { margin: 15vh auto; padding: 0 6%; max-width: 38rem; font: 1.125rem/1.6 system-ui, sans-serif; color: #102942; background: #faf7f1; }
+    body { margin: 15vh auto; padding: 0 6%; max-width: 38rem; font: 1.125rem/1.6 system-ui, sans-serif; color: #102942; background: #fcfaf6; }
     h1 { font: normal 3rem/1.1 Georgia, serif; }
     a { color: #00467f; text-underline-offset: .2em; }
   </style>
@@ -33,7 +32,7 @@
   <main>
     <h1>Page not found</h1>
     <p>My research, publications and CV are now on one page.</p>
-    <p><a href="https://junruizhanglab.github.io/junruizhang.github.io/">Visit Junrui Zhang’s profile</a></p>
+    <p><a href="https://junruizhanglab.github.io/">Visit Junrui Zhang’s profile</a></p>
   </main>
 </body>
 </html>

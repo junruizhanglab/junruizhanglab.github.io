@@ -2,7 +2,7 @@
 
 Postdoctoral Research Fellow, Department of Civil and Environmental Engineering, University of Auckland, New Zealand.
 
-[Academic profile](https://junruizhanglab.github.io/junruizhang.github.io/) · [University profile](https://profiles.auckland.ac.nz/junrui-zhang) · [CV (PDF)](Junrui_Zhang_CV_print.pdf) · [Google Scholar](https://scholar.google.com/citations?user=iOmg3CUAAAAJ&hl=en)
+[Academic profile](https://junruizhanglab.github.io/) · [University profile](https://profiles.auckland.ac.nz/junrui-zhang) · [CV (PDF)](Junrui_Zhang_CV_print.pdf) · [Google Scholar](https://scholar.google.com/citations?user=iOmg3CUAAAAJ&hl=en)
 
 ## Maintaining the site
 
