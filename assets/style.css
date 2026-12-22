@@ -182,6 +182,7 @@ footer p { font-size: .94rem; flex: 0 0 100%; order: 1; }
   .introduction { grid-template-columns: 9.5rem minmax(0, 1fr); gap: clamp(1.6rem, 2.15vw, 2.15rem); }
   h1 { font-size: clamp(3.8rem, 5.4vw, 4.8rem); }
   .overview { margin-top: 1.9rem; }
+  .education .history { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .experience { margin-top: 0; padding: .2rem 0 0 clamp(1.55rem, 2.6vw, 2.6rem); border-top: 0; border-left: 1px solid var(--rule); }
   .experience .section-head { margin-bottom: 1.25rem; }
   .experience h2 { font-size: 2.45rem; }
