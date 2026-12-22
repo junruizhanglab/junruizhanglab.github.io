@@ -109,7 +109,14 @@ h1 span { font-size: .54em; color: var(--blue); white-space: nowrap; }
 .connect a:hover { text-decoration: underline; }
 .overview { margin-top: clamp(2rem, 5vw, 3.25rem); font-size: 1.05rem; color: var(--body); }
 .overview p { max-width: 67ch; text-wrap: pretty; }
-.overview p + p { margin-top: 1rem; }
+.education { border-top: 1px solid var(--rule); margin-top: 1.75rem; padding-top: 1.4rem; }
+.education h2 { font-size: clamp(1.85rem, 4vw, 2.45rem); margin-bottom: 1.1rem; }
+.education .history { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.6rem; margin-top: 1.4rem; }
+.history dd { font-size: .95rem; text-wrap: pretty; }
+.history dd + dd { margin-top: .24rem; }
+.history .period { color: var(--red); font-size: .88rem; font-weight: 650; }
+.experience .history > div + div { border-top: 1px solid var(--rule); margin-top: 1.1rem; padding-top: 1.1rem; }
+.experience .period { margin-bottom: .42rem; }
 
 .section { border-top: 1px solid var(--rule); padding-top: clamp(2.15rem, 4.4vw, 3.4rem); margin-top: clamp(2.65rem, 5vw, 4.35rem); }
 .section-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .55rem 1.4rem; margin-bottom: 1.55rem; }
@@ -117,7 +124,9 @@ h1 span { font-size: .54em; color: var(--blue); white-space: nowrap; }
 h2 { font-size: clamp(2.25rem, 4.5vw, 3.05rem); }
 h3, h4 { letter-spacing: -.02em; line-height: 1.35; font-weight: 650; font-size: 1.18rem; }
 time { color: var(--red); font-size: .88rem; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.study-copy p, .background-grid p, dd, .papers p { color: var(--body); }
+.study-copy p, .prose, dd, .papers p { color: var(--body); }
+.prose { max-width: 70ch; }
+.prose p + p { margin-top: .7rem; }
 
 .research-group h3 { margin-bottom: 1.12rem; font-size: 1.35rem; }
 .research-group + .research-group { border-top: 1px solid var(--rule); margin-top: 1.65rem; padding-top: 1.35rem; }
@@ -125,6 +134,7 @@ time { color: var(--red); font-size: .88rem; font-weight: 650; font-variant-nume
 .studies article + article { border-top: 1px solid var(--rule); }
 .studies article:first-child { padding-top: 0; }
 .studies article:last-child { padding-bottom: 0; }
+.study-figure { display: block; width: 100%; }
 .studies img { width: 100%; height: 8.8rem; object-fit: contain; border-radius: .3rem; }
 .study-copy p { margin-top: .45rem; text-wrap: pretty; }
 .study-links { display: flex; flex-wrap: wrap; gap: .22rem 1rem; margin-top: .55rem; }
@@ -143,14 +153,12 @@ time { color: var(--red); font-size: .88rem; font-weight: 650; font-variant-nume
 
 .background-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 2.35rem; }
 .background-grid h3 { margin-bottom: .94rem; }
-.degrees + h3 { margin-top: 1.65rem; }
 .degrees > div { position: relative; padding-left: 3.28rem; }
 .degrees > div + div { margin-top: 1.04rem; }
 .degrees dd { font-size: .95rem; text-wrap: pretty; }
 .degrees dd + dd { margin-top: .22rem; }
 .degrees time { position: absolute; top: .06rem; left: 0; }
 dt { font-weight: 650; font-size: 1rem; }
-.background-grid p + p { margin-top: .75rem; }
 
 footer { background: var(--ink); color: #eaf0f7; margin-top: clamp(2.65rem, 5vw, 4.35rem); }
 footer .wrap { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 1.35rem; padding-block: 2.25rem; }
@@ -174,9 +182,9 @@ footer p { font-size: .94rem; flex: 0 0 100%; order: 1; }
   .introduction { grid-template-columns: 9.5rem minmax(0, 1fr); gap: clamp(1.6rem, 2.15vw, 2.15rem); }
   h1 { font-size: clamp(3.8rem, 5.4vw, 4.8rem); }
   .overview { margin-top: 1.9rem; }
-  #honours { margin-top: 0; padding: .2rem 0 0 clamp(1.55rem, 2.6vw, 2.6rem); border-top: 0; border-left: 1px solid var(--rule); }
-  #honours .section-head { margin-bottom: 1.25rem; }
-  #honours h2 { font-size: 2.45rem; }
+  .experience { margin-top: 0; padding: .2rem 0 0 clamp(1.55rem, 2.6vw, 2.6rem); border-top: 0; border-left: 1px solid var(--rule); }
+  .experience .section-head { margin-bottom: 1.25rem; }
+  .experience h2 { font-size: 2.45rem; }
   .studies { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .studies article { display: flex; flex-direction: column; gap: 1rem; padding: 0 clamp(1.25rem, 2.3vw, 2.3rem); }
   .studies article:first-child { padding-left: 0; }
@@ -211,6 +219,7 @@ footer p { font-size: .94rem; flex: 0 0 100%; order: 1; }
   .connect { gap: .15rem .72rem; margin-top: .65rem; }
   .connect a { font-size: .82rem; }
   .overview { font-size: 1rem; }
+  .education .history { grid-template-columns: 1fr; }
   .studies article { grid-template-columns: 1fr; gap: .7rem; }
   .studies img { width: min(100%, 16rem); height: 8rem; }
   .papers a { grid-template-columns: 1fr auto; gap: .26rem .6rem; }
