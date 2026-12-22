@@ -134,6 +134,10 @@ time { color: var(--red); font-size: .88rem; font-weight: 650; font-variant-nume
 .study-links a { display: inline-flex; align-items: center; min-height: 1.8rem; font-size: .86rem; font-weight: 650; }
 .study-links .external { flex-shrink: 0; }
 
+.current-projects { border-top: 1px solid var(--rule); margin-top: 1.65rem; padding-top: 1.35rem; }
+.current-projects dl { display: grid; gap: 1rem 2.35rem; margin-top: .75rem; }
+.current-projects dd { margin-top: .28rem; font-size: .95rem; text-wrap: pretty; }
+
 .papers a { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr) auto; align-items: start; gap: .4rem 1.15rem; text-decoration: none; padding: 1.04rem 0; }
 .papers li + li { border-top: 1px solid var(--rule); }
 .papers li:first-child a { padding-top: 0; }
@@ -189,6 +193,7 @@ footer p { font-size: .94rem; flex: 0 0 100%; order: 1; }
   .studies article + article { border-top: 0; border-left: 1px solid var(--rule); }
   .studies img { height: 10rem; }
   .study-copy { width: 100%; }
+  .current-projects dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .papers a { grid-template-columns: 4rem minmax(0, 1fr) auto; gap: .4rem 1.5rem; }
   .background-grid { column-gap: 4rem; }
 }
@@ -239,7 +244,7 @@ footer p { font-size: .94rem; flex: 0 0 100%; order: 1; }
   .wrap { width: 100%; }
   .section { margin-top: 1.4rem; padding-top: 1.2rem; }
   .profile, footer .wrap { padding-block: .7rem; }
-  .papers li, article, .background-grid > div { break-inside: avoid; }
+  .papers li, article, .current-projects dl > div, .background-grid > div { break-inside: avoid; }
   .section-head, h3 { break-after: avoid; }
   footer a { color: black; }
 }
