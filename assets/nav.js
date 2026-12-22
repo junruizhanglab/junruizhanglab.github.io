@@ -16,3 +16,16 @@ function markCurrentSection() {
 window.addEventListener('scroll', markCurrentSection, { passive: true });
 window.addEventListener('resize', markCurrentSection);
 window.addEventListener('pageshow', markCurrentSection);
+
+for (const button of document.querySelectorAll('.research-toggle')) {
+  const projects = document.getElementById(button.getAttribute('aria-controls'));
+  projects.hidden = true;
+  button.hidden = false;
+
+  button.addEventListener('click', () => {
+    const expanded = projects.hidden;
+    projects.hidden = !expanded;
+    button.setAttribute('aria-expanded', String(expanded));
+    markCurrentSection();
+  });
+}
