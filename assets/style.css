@@ -172,6 +172,7 @@ time { color: var(--red); font-size: .88rem; font-weight: 650; font-variant-nume
 .study-copy p, .prose, dd, .papers p { color: var(--body); }
 .prose { max-width: 70ch; }
 .prose p + p { margin-top: .7rem; }
+.teaching-roles { display: grid; gap: 1rem; margin-bottom: 1.15rem; }
 
 .research-group h3 { margin-bottom: 1.12rem; font-size: 1.35rem; }
 .research-group + .research-group { border-top: 1px solid var(--rule); margin-top: 1.65rem; padding-top: 1.35rem; }
@@ -238,6 +239,10 @@ footer p { font-size: .94rem; flex: 0 0 100%; order: 1; }
   .studies article + article { border-top: 0; border-left: 1px solid var(--rule); }
   .studies img { height: 10rem; }
   .study-copy { width: 100%; }
+  #postdoctoral-research .studies { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.55rem; }
+  #postdoctoral-research article:nth-child(odd) { border-left: 0; padding-left: 0; }
+  #postdoctoral-research article:nth-child(even) { padding-right: 0; }
+  #postdoctoral-research article:nth-child(n+3) { border-top: 1px solid var(--rule); padding-top: 1.55rem; }
   .papers a { grid-template-columns: 4rem minmax(0, 1fr) auto; gap: .4rem 1.5rem; }
   .background-grid { column-gap: 4rem; }
 }
