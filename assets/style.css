@@ -109,6 +109,7 @@ h1 span { font-size: .54em; color: var(--blue); white-space: nowrap; }
 .connect a:hover { text-decoration: underline; }
 .overview { margin-top: clamp(2rem, 5vw, 3.25rem); font-size: 1.05rem; color: var(--body); }
 .overview p { max-width: 67ch; text-wrap: pretty; }
+.overview p + p { margin-top: .8rem; }
 .education { border-top: 1px solid var(--rule); margin-top: 1.75rem; padding-top: 1.4rem; }
 .education h2 { font-size: clamp(1.85rem, 4vw, 2.45rem); margin-bottom: 1.1rem; }
 .education .history { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.6rem; margin-top: 1.4rem; }
