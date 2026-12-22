@@ -3,18 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Junrui Zhang, University of Auckland. Research on FRP bond and anchorage, cyclic testing of concrete slabs and seismic retrofit of concrete connections.">
+  <meta name="description" content="Junrui Zhang, University of Auckland. Research on FRP bond and anchorage, cyclic testing of concrete slabs and seismic retrofit of concrete connections." data-zh-content="张峻瑞，奥克兰大学。研究方向包括 FRP 黏结与锚固、混凝土楼板往复加载试验及混凝土结构连接的抗震加固。">
   <meta name="color-scheme" content="light dark">
+  <meta id="theme-color" name="theme-color" content="#fcfaf6" media="not all">
   <meta name="theme-color" content="#fcfaf6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141c27" media="(prefers-color-scheme: dark)">
-  <title>Junrui Zhang, PhD | Structural Engineering</title>
+  <title data-zh="张峻瑞，博士 | 结构工程">Junrui Zhang, PhD | Structural Engineering</title>
   <link rel="canonical" href="https://junruizhanglab.github.io/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script src="assets/preferences.js"></script>
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/nav.js" defer></script>
 </head>
 <body id="top">
-  <a class="skip" href="#profile">Skip to profile</a>
+  <a class="skip" href="#profile" data-zh="跳至个人简介">Skip to profile</a>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
@@ -27,16 +29,34 @@
 
   <header class="masthead">
     <div class="wrap bar">
-      <a class="brand" href="#top"><img src="assets/mark.svg" width="28" height="28" alt="">Junrui Zhang</a>
-      <nav aria-label="Main">
-        <a href="#profile" aria-current="location">Profile</a>
-        <a href="#background">Background</a>
-        <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
+      <a class="brand" href="#top" data-zh="张峻瑞"><img src="assets/mark.svg" width="28" height="28" alt="">Junrui Zhang</a>
+      <nav aria-label="Main" data-zh-aria-label="主导航">
+        <a href="#profile" aria-current="location" data-zh="简介">Profile</a>
+        <a href="#background" data-zh="学术背景">Background</a>
+        <a href="#research" data-zh="研究">Research</a>
+        <a href="#publications" data-zh="发表成果">Publications</a>
       </nav>
-      <a class="button" href="Junrui_Zhang_CV_print.pdf" download="Junrui_Zhang_CV_print.pdf">
-        <svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download CV<span class="sr-only"> (academic CV, PDF)</span>
-      </a>
+      <div class="header-actions">
+        <a class="button" href="Junrui_Zhang_CV_print.pdf" download="Junrui_Zhang_CV_print.pdf">
+          <svg class="icon" aria-hidden="true"><use href="#download"/></svg><span class="cv-label" data-zh="下载简历">Download CV</span><span class="sr-only" data-zh="（英文简历，PDF）"> (academic CV, PDF)</span>
+        </a>
+        <details class="preferences" hidden>
+          <summary class="button" data-zh="设置">Settings</summary>
+          <div class="preferences-panel">
+            <label for="language" data-zh="语言">Language</label>
+            <select id="language">
+              <option value="en" lang="en">English</option>
+              <option value="zh" lang="zh-CN">简体中文</option>
+            </select>
+            <label for="appearance" data-zh="外观">Appearance</label>
+            <select id="appearance">
+              <option value="system" data-zh="跟随系统">System</option>
+              <option value="light" data-zh="浅色">Light</option>
+              <option value="dark" data-zh="深色">Dark</option>
+            </select>
+          </div>
+        </details>
+      </div>
     </div>
   </header>
 
@@ -45,171 +65,171 @@
       <section id="profile" class="profile" aria-labelledby="name" tabindex="-1">
         <div class="introduction">
           <div class="portrait">
-            <img src="assets/images/junrui-zhang.webp" width="720" height="800" alt="Junrui Zhang" fetchpriority="high">
+            <img src="assets/images/junrui-zhang.webp" width="720" height="800" alt="Junrui Zhang" fetchpriority="high" data-zh-alt="张峻瑞">
           </div>
           <div class="identity">
-            <p class="subject">Structural engineering</p>
-            <h1 id="name">Junrui Zhang<span>, PhD</span></h1>
-            <p class="position">Postdoctoral Research Fellow</p>
+            <p class="subject" data-zh="结构工程">Structural engineering</p>
+            <h1 id="name" data-zh="张峻瑞">Junrui Zhang<span data-zh="，博士">, PhD</span></h1>
+            <p class="position" data-zh="博士后研究员">Postdoctoral Research Fellow</p>
             <p class="institution">
-              <a href="https://profiles.auckland.ac.nz/junrui-zhang">University of Auckland<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
-              <span>New Zealand</span>
+              <a href="https://profiles.auckland.ac.nz/junrui-zhang" data-zh="奥克兰大学">University of Auckland<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
+              <span data-zh="新西兰">New Zealand</span>
             </p>
-            <ul class="connect" aria-label="Contact and academic profiles">
-              <li><a href="mailto:junrui.zhang@auckland.ac.nz"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Email</a></li>
-              <li><a href="https://scholar.google.com/citations?user=iOmg3CUAAAAJ&amp;hl=en"><svg class="icon" aria-hidden="true"><use href="#cap"/></svg>Google Scholar</a></li>
+            <ul class="connect" aria-label="Contact and academic profiles" data-zh-aria-label="联系方式与学术主页">
+              <li><a href="mailto:junrui.zhang@auckland.ac.nz" data-zh="电子邮件"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Email</a></li>
+              <li><a href="https://scholar.google.com/citations?user=iOmg3CUAAAAJ&amp;hl=en" data-zh="Google 学术"><svg class="icon" aria-hidden="true"><use href="#cap"/></svg>Google Scholar</a></li>
               <li><a href="https://www.linkedin.com/in/junrui-zhang-jz117/"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a></li>
             </ul>
           </div>
         </div>
         <div class="overview">
-          <p>My research focuses on strengthening concrete buildings for earthquakes. Large-scale tests and mechanics-based models help explain how externally bonded fibre-reinforced polymer (EB-FRP) and post-installed reinforcement transfer forces through concrete members and connections.</p>
-          <p>Experience spans at least seven research projects and 14 engineering projects, including work in retrofit design, construction monitoring and applied research. Scholarships and awards have provided approximately US$125,000 in support.</p>
-          <p>Collaborative work on EB-FRP produced a design method considered for the ACI 440.2 strengthening guide. Enrique del Rey Castillo and I co-lead the slab–column section of an ACI 440H review of seismic behaviour in GFRP-reinforced concrete, working with colleagues at McGill University and the University of British Columbia.</p>
+          <p data-zh="研究聚焦混凝土建筑的抗震加固，结合大尺度试验与力学模型，分析外贴纤维增强复合材料（EB-FRP）和后植钢筋在混凝土构件及连接中的传力机制。">My research focuses on strengthening concrete buildings for earthquakes. Large-scale tests and mechanics-based models help explain how externally bonded fibre-reinforced polymer (EB-FRP) and post-installed reinforcement transfer forces through concrete members and connections.</p>
+          <p data-zh="参与过至少 7 项科研项目和 14 项工程项目，涉及加固设计、施工监测和应用研究。获得的奖学金及奖励合计约 12.5 万美元。">Experience spans at least seven research projects and 14 engineering projects, including work in retrofit design, construction monitoring and applied research. Scholarships and awards have provided approximately US$125,000 in support.</p>
+          <p data-zh="外贴 FRP 合作研究提出了一项设计方法，供 ACI 440.2 加固指南编制参考。与 Enrique del Rey Castillo 共同牵头 ACI 440H 综述的板柱节点部分，研究 GFRP 筋混凝土的抗震性能，并与麦吉尔大学和不列颠哥伦比亚大学的同行合作。">Collaborative work on EB-FRP produced a design method considered for the ACI 440.2 strengthening guide. Enrique del Rey Castillo and I co-lead the slab–column section of an ACI 440H review of seismic behaviour in GFRP-reinforced concrete, working with colleagues at McGill University and the University of British Columbia.</p>
         </div>
         <section id="background" class="education" aria-labelledby="education-heading">
-          <h2 id="education-heading">Education and research visits</h2>
+          <h2 id="education-heading" data-zh="教育背景与学术交流">Education and research visits</h2>
           <dl class="degrees">
             <div>
-              <dt>PhD in Civil Engineering</dt>
-              <dd><time datetime="2026">2026</time><a href="https://www.auckland.ac.nz/en.html">University of Auckland<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></dd>
-              <dd><a href="https://hdl.handle.net/2292/74775">Doctoral thesis<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></dd>
+              <dt data-zh="土木工程博士">PhD in Civil Engineering</dt>
+              <dd><time datetime="2026">2026</time><a href="https://www.auckland.ac.nz/en.html" data-zh="奥克兰大学">University of Auckland<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></dd>
+              <dd><a href="https://hdl.handle.net/2292/74775" data-zh="博士学位论文">Doctoral thesis<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></dd>
             </div>
             <div>
-              <dt>MEng in Structural Engineering</dt>
-              <dd><time datetime="2021">2021</time><a href="https://gxyen.lzu.edu.cn/">Lanzhou University<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></dd>
-              <dd><a href="https://doi.org/10.27204/d.cnki.glzhu.2021.002591">Master’s thesis<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></dd>
+              <dt data-zh="结构工程硕士">MEng in Structural Engineering</dt>
+              <dd><time datetime="2021">2021</time><a href="https://gxyen.lzu.edu.cn/" data-zh="兰州大学">Lanzhou University<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></dd>
+              <dd><a href="https://doi.org/10.27204/d.cnki.glzhu.2021.002591" data-zh="硕士学位论文">Master’s thesis<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></dd>
             </div>
             <div>
-              <dt>BE in Civil Engineering</dt>
-              <dd><time datetime="2016">2016</time><a href="https://english.kmust.edu.cn/">Kunming University of Science and Technology<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></dd>
+              <dt data-zh="土木工程学士">BE in Civil Engineering</dt>
+              <dd><time datetime="2016">2016</time><a href="https://english.kmust.edu.cn/" data-zh="昆明理工大学">Kunming University of Science and Technology<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></dd>
             </div>
           </dl>
           <dl class="history">
             <div>
-              <dt>ILEE Summer Programme</dt>
-              <dd>Tongji University, Shanghai</dd>
-              <dd class="period"><time datetime="2025-06">Jun 2025</time>–<time datetime="2025-08">Aug 2025</time></dd>
+              <dt data-zh="ILEE 暑期项目">ILEE Summer Programme</dt>
+              <dd data-zh="同济大学（上海）">Tongji University, Shanghai</dd>
+              <dd class="period" data-zh="至"><time datetime="2025-06" data-zh="2025 年 6 月">Jun 2025</time>–<time datetime="2025-08" data-zh="2025 年 8 月">Aug 2025</time></dd>
             </div>
             <div>
-              <dt>Visiting PhD Researcher</dt>
-              <dd>Tyrell Gilb Research Laboratory, California</dd>
-              <dd class="period"><time datetime="2022-11">Nov 2022</time>–<time datetime="2024-03">Mar 2024</time></dd>
+              <dt data-zh="博士生访问研究">Visiting PhD Researcher</dt>
+              <dd data-zh="Tyrell Gilb 研究实验室（美国加利福尼亚州）">Tyrell Gilb Research Laboratory, California</dd>
+              <dd class="period" data-zh="至"><time datetime="2022-11" data-zh="2022 年 11 月">Nov 2022</time>–<time datetime="2024-03" data-zh="2024 年 3 月">Mar 2024</time></dd>
             </div>
             <div>
-              <dt>Postgraduate exchange</dt>
-              <dd>University of Pittsburgh</dd>
-              <dd class="period"><time datetime="2019-09">Sep 2019</time>–<time datetime="2020-02">Feb 2020</time></dd>
+              <dt data-zh="研究生交换项目">Postgraduate exchange</dt>
+              <dd data-zh="匹兹堡大学">University of Pittsburgh</dd>
+              <dd class="period" data-zh="至"><time datetime="2019-09" data-zh="2019 年 9 月">Sep 2019</time>–<time datetime="2020-02" data-zh="2020 年 2 月">Feb 2020</time></dd>
             </div>
           </dl>
         </section>
       </section>
 
       <section id="research-experience" class="section experience" aria-labelledby="experience-heading">
-        <div class="section-head"><h2 id="experience-heading">Research experience</h2></div>
+        <div class="section-head"><h2 id="experience-heading" data-zh="科研经历">Research experience</h2></div>
         <dl class="history">
           <div>
-            <dt>Postdoctoral Research Fellow</dt>
-            <dd>University of Auckland</dd>
-            <dd class="period"><time datetime="2026-03">Mar 2026</time>–present</dd>
-            <dd>Leads research on seismic strengthening of concrete diaphragms, supervises postgraduate researchers and coordinates large-scale tests with industry partners.</dd>
+            <dt data-zh="博士后研究员">Postdoctoral Research Fellow</dt>
+            <dd data-zh="奥克兰大学">University of Auckland</dd>
+            <dd class="period"><time datetime="2026-03" data-zh="2026 年 3 月">Mar 2026</time><span data-zh="至今">–present</span></dd>
+            <dd data-zh="负责混凝土楼盖抗震加固研究，指导研究生，并与行业合作伙伴协调大尺度试验。">Leads research on seismic strengthening of concrete diaphragms, supervises postgraduate researchers and coordinates large-scale tests with industry partners.</dd>
           </div>
           <div>
-            <dt>Postdoctoral Research Associate</dt>
-            <dd>University of Auckland</dd>
-            <dd class="period"><time datetime="2025-09">Sep 2025</time>–<time datetime="2026-03">Mar 2026</time></dd>
-            <dd>Tested FRP-strengthened concrete slabs under repeated tension and compression to examine how anchorage affects strength and deformation.</dd>
+            <dt data-zh="博士后研究助理">Postdoctoral Research Associate</dt>
+            <dd data-zh="奥克兰大学">University of Auckland</dd>
+            <dd class="period" data-zh="至"><time datetime="2025-09" data-zh="2025 年 9 月">Sep 2025</time>–<time datetime="2026-03" data-zh="2026 年 3 月">Mar 2026</time></dd>
+            <dd data-zh="对 FRP 加固混凝土楼板开展反复拉压试验，分析锚固方式对承载力和变形的影响。">Tested FRP-strengthened concrete slabs under repeated tension and compression to examine how anchorage affects strength and deformation.</dd>
           </div>
           <div>
-            <dt>Doctoral research</dt>
-            <dd>University of Auckland</dd>
-            <dd class="period"><time datetime="2021">2021</time>–<time datetime="2026">2026</time></dd>
-            <dd>Combined large-scale joint tests with analytical models to predict debonding and anchor failure in FRP-strengthened concrete.</dd>
+            <dt data-zh="博士研究">Doctoral research</dt>
+            <dd data-zh="奥克兰大学">University of Auckland</dd>
+            <dd class="period" data-zh="至"><time datetime="2021" data-zh="2021 年">2021</time>–<time datetime="2026" data-zh="2026 年">2026</time></dd>
+            <dd data-zh="结合大尺度接头试验和解析模型，预测 FRP 加固混凝土的界面剥离和锚固失效。">Combined large-scale joint tests with analytical models to predict debonding and anchor failure in FRP-strengthened concrete.</dd>
           </div>
         </dl>
       </section>
     </div>
 
     <section id="research" class="wrap section" aria-labelledby="topics">
-      <div class="section-head"><h2 id="topics">Research</h2></div>
+      <div class="section-head"><h2 id="topics" data-zh="研究">Research</h2></div>
       <section class="research-group" aria-labelledby="strengthening-heading">
-        <h3 id="strengthening-heading">Doctoral research – FRP strengthening of concrete</h3>
+        <h3 id="strengthening-heading" data-zh="博士研究：FRP 加固混凝土">Doctoral research – FRP strengthening of concrete</h3>
         <div class="studies">
           <article>
-            <img src="assets/images/anchored-frp.webp" width="950" height="445" loading="lazy" alt="FRP ties and fibre anchors on a hollow-core concrete floor slab">
+            <img src="assets/images/anchored-frp.webp" width="950" height="445" loading="lazy" alt="FRP ties and fibre anchors on a hollow-core concrete floor slab" data-zh-alt="空心混凝土楼板上的 FRP 拉带与纤维锚栓">
             <div class="study-copy">
-              <h4>Bond and anchorage</h4>
-              <p>The doctoral programme included 131 tests on bonded joints and fibre anchors. Digital image correlation tracked debonding, and tests with different anchor spacings examined when each anchor began to carry load.</p>
+              <h4 data-zh="界面黏结与锚固">Bond and anchorage</h4>
+              <p data-zh="博士研究包括 131 项黏结接头与纤维锚栓试验。采用数字图像相关法跟踪界面剥离，并通过改变锚栓间距，研究各锚栓何时开始受力。">The doctoral programme included 131 tests on bonded joints and fibre anchors. Digital image correlation tracked debonding, and tests with different anchor spacings examined when each anchor began to carry load.</p>
               <ul class="study-links">
-                <li><a href="https://doi.org/10.3390/polym18131598">Systematic review<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
-                <li><a href="https://doi.org/10.14359/51740613">ACI debond strain method<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
-                <li><a href="https://doi.org/10.1016/j.cscm.2025.e05435">CSCM load–slip model<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
+                <li><a href="https://doi.org/10.3390/polym18131598" data-zh="系统综述">Systematic review<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
+                <li><a href="https://doi.org/10.14359/51740613" data-zh="ACI 剥离应变计算方法">ACI debond strain method<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
+                <li><a href="https://doi.org/10.1016/j.cscm.2025.e05435" data-zh="CSCM 荷载–滑移模型">CSCM load–slip model<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
               </ul>
             </div>
           </article>
           <article>
-            <a class="study-figure" href="assets/images/cyclic-slab-test.webp" aria-label="View the full cyclic slab test figure">
-              <img src="assets/images/cyclic-slab-test-preview.webp" width="1092" height="781" loading="lazy" alt="Full-scale concrete slab fitted with screw-fastened FRP anchorage plates in a cyclic test frame">
+            <a class="study-figure" href="assets/images/cyclic-slab-test.webp" aria-label="View the full cyclic slab test figure" data-zh-aria-label="查看楼板往复加载试验原图">
+              <img src="assets/images/cyclic-slab-test-preview.webp" width="1092" height="781" loading="lazy" alt="Full-scale concrete slab fitted with screw-fastened FRP anchorage plates in a cyclic test frame" data-zh-alt="往复加载试验架中的足尺混凝土楼板，装有螺钉固定的 FRP 锚板">
             </a>
             <div class="study-copy">
-              <h4>Seismic strengthening of slabs</h4>
-              <p>Full-scale slab tests compare fibre anchors and screw-fastened steel anchorage plates under repeated in-plane tension and compression. The load–elongation curves and observed failures help explain how each system carries load after debonding.</p>
+              <h4 data-zh="混凝土楼板抗震加固">Seismic strengthening of slabs</h4>
+              <p data-zh="足尺楼板试验在平面内反复拉压作用下对比纤维锚栓与螺钉固定的钢锚板。荷载–伸长曲线和破坏观测有助于分析两种锚固体系在剥离后的传力机制。">Full-scale slab tests compare fibre anchors and screw-fastened steel anchorage plates under repeated in-plane tension and compression. The load–elongation curves and observed failures help explain how each system carries load after debonding.</p>
               <ul class="study-links">
-                <li><a href="https://hdl.handle.net/2292/76010">FRP tension tests (FRPRCS-17)<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
-                <li><a href="https://doi.org/10.1061/JCCOF2.CCENG-5514">Unified strength model<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
+                <li><a href="https://hdl.handle.net/2292/76010" data-zh="FRP 受拉试验（FRPRCS-17）">FRP tension tests (FRPRCS-17)<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
+                <li><a href="https://doi.org/10.1061/JCCOF2.CCENG-5514" data-zh="统一承载力模型">Unified strength model<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
               </ul>
             </div>
           </article>
           <article>
-            <img src="assets/images/beam-column-joint.webp" width="782" height="450" loading="lazy" alt="Concrete beams and a column with external FRP reinforcement and exposed internal steel">
+            <img src="assets/images/beam-column-joint.webp" width="782" height="450" loading="lazy" alt="Concrete beams and a column with external FRP reinforcement and exposed internal steel" data-zh-alt="采用外贴 FRP 加固的混凝土梁柱，局部露出内部钢筋">
             <div class="study-copy">
-              <h4>Modelling and design</h4>
-              <p>Bond–slip and anchor models predict the tensile response of FRP-strengthened concrete. Measurements of crack opening and FRP strain help assess how crack location affects when a nearby anchor begins to carry load.</p>
+              <h4 data-zh="建模与设计">Modelling and design</h4>
+              <p data-zh="黏结–滑移和锚固模型用于预测 FRP 加固混凝土的受拉响应。通过测量裂缝张开量与 FRP 应变，评估裂缝位置对邻近锚栓开始受力时机的影响。">Bond–slip and anchor models predict the tensile response of FRP-strengthened concrete. Measurements of crack opening and FRP strain help assess how crack location affects when a nearby anchor begins to carry load.</p>
               <ul class="study-links">
-                <li><a href="https://doi.org/10.1061/JCCOF2.CCENG-5513">Anchored strip model<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
-                <li><a href="https://doi.org/10.1016/j.cscm.2025.e05435">Load–slip model<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
+                <li><a href="https://doi.org/10.1061/JCCOF2.CCENG-5513" data-zh="锚固条带模型">Anchored strip model<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
+                <li><a href="https://doi.org/10.1016/j.cscm.2025.e05435" data-zh="荷载–滑移模型">Load–slip model<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
               </ul>
             </div>
           </article>
         </div>
       </section>
       <section id="postdoctoral-research" class="research-group" aria-labelledby="postdoctoral-heading">
-        <h3 id="postdoctoral-heading">Postdoctoral research – Seismic strengthening, retrofit and GFRP-reinforced concrete</h3>
+        <h3 id="postdoctoral-heading" data-zh="博士后研究：抗震加固、改造与 GFRP 筋混凝土">Postdoctoral research – Seismic strengthening, retrofit and GFRP-reinforced concrete</h3>
         <div class="studies">
           <article>
-            <a class="study-figure" href="assets/images/wall-to-diaphragm.webp" aria-label="View the full wall-to-diaphragm figure">
-              <img src="assets/images/wall-to-diaphragm-preview.webp" width="1600" height="701" loading="lazy" alt="Reinforced concrete frame with wall-to-diaphragm connections outlined in red and arrows showing applied loads">
+            <a class="study-figure" href="assets/images/wall-to-diaphragm.webp" aria-label="View the full wall-to-diaphragm figure" data-zh-aria-label="查看墙体与楼盖连接原图">
+              <img src="assets/images/wall-to-diaphragm-preview.webp" width="1600" height="701" loading="lazy" alt="Reinforced concrete frame with wall-to-diaphragm connections outlined in red and arrows showing applied loads" data-zh-alt="钢筋混凝土框架，红线标出墙体与楼盖连接，箭头表示荷载方向">
             </a>
             <div class="study-copy">
-              <h4>Wall-to-diaphragm shear transfer</h4>
-              <p>Floor diaphragms transfer earthquake forces to shear walls through their connections. A reanalysis of cyclic tests examines how the concrete interface, crossing steel dowels and externally bonded FRP share that shear force.</p>
-              <ul class="study-links" aria-label="Related reading on wall-to-diaphragm connections">
-                <li><a href="https://hdl.handle.net/2292/75109">NZSEE review poster<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
-                <li><a href="https://doi.org/10.1016/j.engstruct.2021.112146">Full-scale wall–slab tests (Chalot et al.)<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
+              <h4 data-zh="墙体与楼盖连接的剪力传递">Wall-to-diaphragm shear transfer</h4>
+              <p data-zh="楼盖通过连接节点将地震作用传递至剪力墙。通过重新分析往复加载试验，研究混凝土界面、穿过接缝的钢筋销栓及外贴 FRP 如何共同传递剪力。">Floor diaphragms transfer earthquake forces to shear walls through their connections. A reanalysis of cyclic tests examines how the concrete interface, crossing steel dowels and externally bonded FRP share that shear force.</p>
+              <ul class="study-links" aria-label="Related reading on wall-to-diaphragm connections" data-zh-aria-label="墙体与楼盖连接参考文献">
+                <li><a href="https://hdl.handle.net/2292/75109" data-zh="NZSEE 综述海报">NZSEE review poster<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
+                <li><a href="https://doi.org/10.1016/j.engstruct.2021.112146" data-zh="足尺墙板连接试验（Chalot 等）">Full-scale wall–slab tests (Chalot et al.)<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
               </ul>
             </div>
           </article>
           <article>
-            <a class="study-figure" href="assets/images/post-installed-dowel.webp" aria-label="View the full proposed dowel test figure">
-              <img src="assets/images/post-installed-dowel-preview.webp" width="1588" height="990" loading="lazy" alt="Perspective and detail views of a proposed transverse shear test on a steel dowel embedded in concrete">
+            <a class="study-figure" href="assets/images/post-installed-dowel.webp" aria-label="View the full proposed dowel test figure" data-zh-aria-label="查看拟开展的植筋试验原图">
+              <img src="assets/images/post-installed-dowel-preview.webp" width="1588" height="990" loading="lazy" alt="Perspective and detail views of a proposed transverse shear test on a steel dowel embedded in concrete" data-zh-alt="拟开展的混凝土植筋横向剪切试验的透视图及细部图">
             </a>
             <div class="study-copy">
-              <h4>Post-installed dowels for seismic retrofit</h4>
-              <p>Post-installed steel dowels transfer shear between new infill or wing walls and existing concrete frames. A QuakeCoRE-funded pilot will test individual dowels to examine how embedment depth affects shear response.</p>
-              <ul class="study-links" aria-label="Related reading on post-installed dowels">
-                <li><a href="https://repo.nzsee.org.nz/handle/nzsee/2765">NZ retrofit case studies (Aguiar et al.)<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
-                <li><a href="https://doi.org/10.1016/j.engstruct.2024.119537">Cyclic interface tests (Palieraki et al.)<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
+              <h4 data-zh="抗震改造中的后植钢筋销栓">Post-installed dowels for seismic retrofit</h4>
+              <p data-zh="后植钢筋在新设填充墙或翼墙与既有混凝土框架之间传递剪力。QuakeCoRE 资助的先导项目将开展单根植筋试验，考察锚固深度对受剪性能的影响。">Post-installed steel dowels transfer shear between new infill or wing walls and existing concrete frames. A QuakeCoRE-funded pilot will test individual dowels to examine how embedment depth affects shear response.</p>
+              <ul class="study-links" aria-label="Related reading on post-installed dowels" data-zh-aria-label="后植钢筋销栓参考文献">
+                <li><a href="https://repo.nzsee.org.nz/handle/nzsee/2765" data-zh="新西兰抗震改造案例（Aguiar 等）">NZ retrofit case studies (Aguiar et al.)<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
+                <li><a href="https://doi.org/10.1016/j.engstruct.2024.119537" data-zh="界面往复剪切试验（Palieraki 等）">Cyclic interface tests (Palieraki et al.)<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
               </ul>
             </div>
           </article>
           <article>
-            <img src="assets/images/gfrp-slab-column.webp" width="988" height="700" loading="lazy" alt="Cutaway of a reinforced concrete slab showing its bar grid and slab–column connections">
+            <img src="assets/images/gfrp-slab-column.webp" width="988" height="700" loading="lazy" alt="Cutaway of a reinforced concrete slab showing its bar grid and slab–column connections" data-zh-alt="钢筋混凝土楼板剖切图，显示配筋网和板柱节点">
             <div class="study-copy">
-              <h4>Punching shear in GFRP-reinforced slabs</h4>
-              <p>The ACI 440H review compares full-scale cyclic tests of interior and edge slab–column connections reinforced with glass fibre-reinforced polymer (GFRP) bars. It examines how sustained gravity load affects the drift those connections can sustain before punching failure.</p>
-              <ul class="study-links" aria-label="Related reading on GFRP-reinforced slab–column connections">
-                <li><a href="https://doi.org/10.14359/51724665">Edge connections (El-Gendy and El-Salakawy)<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
-                <li><a href="https://doi.org/10.14359/51716803">Interior connections (Eladawy et al.)<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
+              <h4 data-zh="GFRP 筋混凝土楼板的冲切">Punching shear in GFRP-reinforced slabs</h4>
+              <p data-zh="ACI 440H 综述对比了采用玻璃纤维增强复合材料（GFRP）筋的混凝土内柱和边柱板柱节点的足尺往复加载试验，考察持续重力荷载对节点发生冲切破坏前所能承受的侧移角的影响。">The ACI 440H review compares full-scale cyclic tests of interior and edge slab–column connections reinforced with glass fibre-reinforced polymer (GFRP) bars. It examines how sustained gravity load affects the drift those connections can sustain before punching failure.</p>
+              <ul class="study-links" aria-label="Related reading on GFRP-reinforced slab–column connections" data-zh-aria-label="GFRP 筋混凝土板柱节点参考文献">
+                <li><a href="https://doi.org/10.14359/51724665" data-zh="边柱节点试验（El-Gendy 和 El-Salakawy）">Edge connections (El-Gendy and El-Salakawy)<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
+                <li><a href="https://doi.org/10.14359/51716803" data-zh="内柱节点试验（Eladawy 等）">Interior connections (Eladawy et al.)<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></li>
               </ul>
             </div>
           </article>
@@ -219,16 +239,16 @@
 
     <section id="publications" class="wrap section" aria-labelledby="papers">
       <div class="section-head">
-        <h2 id="papers">Selected publications</h2>
-        <a href="https://scholar.google.com/citations?user=iOmg3CUAAAAJ&amp;hl=en">All publications on Google Scholar<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
+        <h2 id="papers" data-zh="代表性论文">Selected publications</h2>
+        <a href="https://scholar.google.com/citations?user=iOmg3CUAAAAJ&amp;hl=en" data-zh="在 Google 学术查看全部论文">All publications on Google Scholar<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
       </div>
       <ol class="papers">
         <li>
           <a href="https://doi.org/10.1061/JCCOF2.CCENG-5513">
             <time datetime="2026">2026</time>
             <div>
-              <h3>Behavior and Predictive Model of Large-Scale Externally Bonded FRP Strips Anchored to Reinforced Concrete Structures</h3>
-              <p>J. Zhang et al. <cite>Journal of Composites for Construction</cite>, 30(3), 04026009</p>
+              <h3 data-zh="锚固式大尺寸外贴 FRP 条带加固钢筋混凝土结构的力学性能与预测模型">Behavior and Predictive Model of Large-Scale Externally Bonded FRP Strips Anchored to Reinforced Concrete Structures</h3>
+              <p lang="en">J. Zhang et al. <cite>Journal of Composites for Construction</cite>, 30(3), 04026009</p>
             </div>
             <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
           </a>
@@ -237,8 +257,8 @@
           <a href="https://doi.org/10.1061/JCCOF2.CCENG-5514">
             <time datetime="2026">2026</time>
             <div>
-              <h3>Unified Strength Model for FRP Anchors under Pullout and Concrete-Related Failure Modes</h3>
-              <p>J. Zhang et al. <cite>Journal of Composites for Construction</cite>, 30(3), 04026012</p>
+              <h3 data-zh="FRP 锚栓拔出及混凝土相关破坏的统一承载力模型">Unified Strength Model for FRP Anchors under Pullout and Concrete-Related Failure Modes</h3>
+              <p lang="en">J. Zhang et al. <cite>Journal of Composites for Construction</cite>, 30(3), 04026012</p>
             </div>
             <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
           </a>
@@ -247,8 +267,8 @@
           <a href="https://doi.org/10.3390/polym18131598">
             <time datetime="2026">2026</time>
             <div>
-              <h3>A Systematic Review of Anchored and Unanchored EB-FRP Systems for Tension Strengthening of Concrete Structures</h3>
-              <p>J. Zhang et al. <cite>Polymers</cite>, 18(13), 1598</p>
+              <h3 data-zh="混凝土结构受拉加固中的有锚与无锚外贴 FRP 体系：系统综述">A Systematic Review of Anchored and Unanchored EB-FRP Systems for Tension Strengthening of Concrete Structures</h3>
+              <p lang="en">J. Zhang et al. <cite>Polymers</cite>, 18(13), 1598</p>
             </div>
             <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
           </a>
@@ -257,8 +277,8 @@
           <a href="https://doi.org/10.1016/j.cscm.2025.e05435">
             <time datetime="2025">2025</time>
             <div>
-              <h3>Semi-empirical model for load-slip response of externally bonded FRP strengthened reinforced concrete structures</h3>
-              <p>J. Zhang et al. <cite>Case Studies in Construction Materials</cite>, 23, e05435</p>
+              <h3 data-zh="外贴 FRP 加固钢筋混凝土结构荷载–滑移响应的半经验模型">Semi-empirical model for load-slip response of externally bonded FRP strengthened reinforced concrete structures</h3>
+              <p lang="en">J. Zhang et al. <cite>Case Studies in Construction Materials</cite>, 23, e05435</p>
             </div>
             <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
           </a>
@@ -267,8 +287,8 @@
           <a href="https://doi.org/10.14359/51740613">
             <time datetime="2024">2024</time>
             <div>
-              <h3>Proposed Design Method for EB-FRP Ties Debond Strain Encompassing Short/Long and Thin/Thick Ties</h3>
-              <p>J. Zhang et al. <cite>ACI Special Publication</cite>, 360, 1–20</p>
+              <h3 data-zh="适用于不同长度和厚度的外贴 FRP 拉带剥离应变设计方法">Proposed Design Method for EB-FRP Ties Debond Strain Encompassing Short/Long and Thin/Thick Ties</h3>
+              <p lang="en">J. Zhang et al. <cite>ACI Special Publication</cite>, 360, 1–20</p>
             </div>
             <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
           </a>
@@ -277,46 +297,46 @@
     </section>
 
     <section id="teaching" class="wrap section" aria-labelledby="teaching-heading">
-      <div class="section-head"><h2 id="teaching-heading">Teaching and service</h2></div>
+      <div class="section-head"><h2 id="teaching-heading" data-zh="教学与学术服务">Teaching and service</h2></div>
       <div class="prose">
-        <p>Work as a graduate teaching assistant at the University of Auckland covered three engineering courses. It included first-year tutoring in ENGGEN 115 (Principles of Engineering Design) and support for STRCTENG 200 (Introductory Structural Mechanics) and STRCTENG 303 (Concrete Structures Design).</p>
-        <p>Note-taking for Student Disability Services covered 12 courses. With STRCTENG 200 common to both roles, teaching and note-taking covered 14 distinct courses.</p>
-        <p>Other teaching includes mentoring final-year students in digital image correlation and guest lectures on FRP strengthening at <a href="https://www.vt.edu/">Virginia Tech</a>.</p>
-        <p>Early Career Editorial Board member, <a href="https://link.springer.com/journal/44602"><cite>Cold Regions Infrastructure and Mobility</cite></a>.</p>
+        <p data-zh="在奥克兰大学担任研究生助教，参与三门工程课程，包括辅导 ENGGEN 115（工程设计原理）一年级学生，以及协助 STRCTENG 200（结构力学导论）和 STRCTENG 303（混凝土结构设计）的教学。">Work as a graduate teaching assistant at the University of Auckland covered three engineering courses. It included first-year tutoring in ENGGEN 115 (Principles of Engineering Design) and support for STRCTENG 200 (Introductory Structural Mechanics) and STRCTENG 303 (Concrete Structures Design).</p>
+        <p data-zh="为残障学生服务部门提供 12 门课程的课堂笔记。由于 STRCTENG 200 同时属于两项工作，助教与笔记支持共涉及 14 门课程。">Note-taking for Student Disability Services covered 12 courses. With STRCTENG 200 common to both roles, teaching and note-taking covered 14 distinct courses.</p>
+        <p><span data-zh="其他教学经历包括指导毕业年级学生使用数字图像相关技术，以及在">Other teaching includes mentoring final-year students in digital image correlation and guest lectures on FRP strengthening at </span><a href="https://www.vt.edu/" data-zh="弗吉尼亚理工大学">Virginia Tech</a><span data-zh="讲授 FRP 加固专题。">.</span></p>
+        <p><span data-zh="担任《">Early Career Editorial Board member, </span><a href="https://link.springer.com/journal/44602"><cite lang="en">Cold Regions Infrastructure and Mobility</cite></a><span data-zh="》青年编委。">.</span></p>
       </div>
     </section>
 
     <section id="honours" class="wrap section" aria-labelledby="honours-heading">
       <div class="section-head">
-        <h2 id="honours-heading">Honours and funding</h2>
-        <a href="Junrui_Zhang_CV_print.pdf">View CV (PDF)<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
+        <h2 id="honours-heading" data-zh="荣誉与科研资助">Honours and funding</h2>
+        <a href="Junrui_Zhang_CV_print.pdf" data-zh="查看英文简历（PDF）">View CV (PDF)<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
       </div>
       <div class="background-grid">
         <div>
-          <h3>Honours</h3>
+          <h3 data-zh="荣誉">Honours</h3>
           <dl class="degrees">
             <div>
-              <dt>Emerging Investigator Fellowship</dt>
+              <dt data-zh="青年研究人员资助（Emerging Investigator Fellowship）">Emerging Investigator Fellowship</dt>
               <dd><time datetime="2026">2026</time>Te Hiranga Rū QuakeCoRE</dd>
             </div>
             <div>
-              <dt>Outstanding Camper Award</dt>
-              <dd><time datetime="2025">2025</time>ILEE Summer Programme, Tongji University</dd>
+              <dt data-zh="优秀营员奖">Outstanding Camper Award</dt>
+              <dd data-zh="同济大学 ILEE 暑期项目"><time datetime="2025">2025</time>ILEE Summer Programme, Tongji University</dd>
             </div>
             <div>
-              <dt>Academic Career Advancement Award</dt>
-              <dd><time datetime="2023">2023</time><a href="https://www.auckland.ac.nz/en/students/academic-information/postgraduate-students/doctoral-candidates/doctoral-career-pathways/academic-career-pathway.html">University of Auckland<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></dd>
+              <dt data-zh="学术职业发展奖">Academic Career Advancement Award</dt>
+              <dd><time datetime="2023">2023</time><a href="https://www.auckland.ac.nz/en/students/academic-information/postgraduate-students/doctoral-candidates/doctoral-career-pathways/academic-career-pathway.html" data-zh="奥克兰大学">University of Auckland<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></dd>
             </div>
           </dl>
         </div>
         <div>
-          <h3>Research funding</h3>
+          <h3 data-zh="科研资助">Research funding</h3>
           <dl class="degrees">
             <div>
-              <dt>QuakeCoRE Proposal Development Grant</dt>
-              <dd><time datetime="2026">2026</time>Principal investigator, NZ$19,000</dd>
-              <dd>Shear transfer through post-installed dowels in seismic infill and wing-wall connections.</dd>
-              <dd><a href="https://quakecore.nz/2026-rfps/">QuakeCoRE announcement<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></dd>
+              <dt data-zh="QuakeCoRE 项目申请筹备资助">QuakeCoRE Proposal Development Grant</dt>
+              <dd data-zh="项目负责人，19,000 新西兰元"><time datetime="2026">2026</time>Principal investigator, NZ$19,000</dd>
+              <dd data-zh="研究抗震加固中填充墙及翼墙连接处后植钢筋销栓的剪力传递。">Shear transfer through post-installed dowels in seismic infill and wing-wall connections.</dd>
+              <dd><a href="https://quakecore.nz/2026-rfps/" data-zh="QuakeCoRE 公告">QuakeCoRE announcement<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a></dd>
             </div>
           </dl>
         </div>
@@ -327,11 +347,11 @@
   <footer id="contact">
     <div class="wrap">
       <div>
-        <h2>Contact</h2>
+        <h2 data-zh="联系方式">Contact</h2>
         <a class="address" href="mailto:junrui.zhang@auckland.ac.nz">junrui.zhang@auckland.ac.nz<svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
       </div>
-      <p><a href="https://www.auckland.ac.nz/en/engineering/about-the-faculty/engineering/civil-and-environmental-engineering.html">Department of Civil and Environmental Engineering</a><br><a href="https://www.auckland.ac.nz/en.html">University of Auckland</a>, New Zealand</p>
-      <a class="back" href="#top">Back to top<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+      <p><a href="https://www.auckland.ac.nz/en/engineering/about-the-faculty/engineering/civil-and-environmental-engineering.html" data-zh="土木与环境工程系">Department of Civil and Environmental Engineering</a><br><a href="https://www.auckland.ac.nz/en.html" data-zh="奥克兰大学">University of Auckland</a><span data-zh="，新西兰">, New Zealand</span></p>
+      <a class="back" href="#top" data-zh="返回顶部">Back to top<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
     </div>
   </footer>
 </body>
