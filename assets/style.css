@@ -207,15 +207,78 @@ time { color: var(--red); font-size: .88rem; font-weight: 650; font-variant-nume
 .study-links a { display: inline-flex; align-items: center; min-height: 1.8rem; font-size: .86rem; font-weight: 650; }
 .study-links .external { flex-shrink: 0; }
 
+#publications > .section-head { margin-bottom: .6rem; }
+.publication-subheading { font-size: .94rem; }
+.papers-heading { margin-bottom: .42rem; }
+.papers + .papers-heading { margin-top: 1.15rem; }
 .papers a { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr) auto; align-items: start; gap: .4rem 1.15rem; text-decoration: none; padding: 1.04rem 0; }
 .papers li + li { border-top: 1px solid var(--rule); }
 .papers li:first-child a { padding-top: 0; }
 .papers li:last-child a { padding-bottom: 0; }
-.papers h3 { color: var(--blue); font-size: 1.06rem; text-wrap: pretty; }
+.papers h4 { color: var(--blue); font-size: 1.06rem; text-wrap: pretty; }
 .papers p { margin-top: .27rem; font-size: .91rem; }
 .papers cite { margin-left: .35rem; }
 .papers svg { margin-top: .2rem; }
-.papers a:hover h3 { text-decoration: underline; }
+.papers a:hover h4 { text-decoration: underline; }
+
+.poster-strip { margin-top: 1.25rem; }
+.poster-strip-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .52rem; }
+.poster-strip-controls:not([hidden]) { display: flex; gap: .3rem; }
+.poster-strip-controls .button, .poster-viewer-head .button {
+  justify-content: center;
+  min-width: 1.9rem;
+  min-height: 1.9rem;
+  padding: 0;
+  font-size: 1rem;
+}
+.poster-strip-controls .button[aria-disabled="true"] { opacity: .4; cursor: default; }
+.poster-list {
+  --poster-count: 2.25;
+  --poster-gap: .65rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% + var(--poster-gap)) / var(--poster-count) - var(--poster-gap));
+  gap: var(--poster-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+.poster-strip:has(.poster-strip-controls:not([hidden])) .poster-list { scrollbar-width: none; }
+.poster-list li { min-width: 0; scroll-snap-align: start; }
+.poster-list a { position: relative; display: block; cursor: zoom-in; text-decoration: none; }
+.poster-list a:focus-visible { outline-offset: -2px; }
+.poster-list img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 10;
+  object-fit: contain;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+}
+.poster-event { display: block; margin-top: .25rem; font-size: .79rem; font-weight: 650; }
+.poster-list a:hover .poster-event { text-decoration: underline; }
+.poster-viewer {
+  width: min(61rem, calc(100% - 1.5rem));
+  max-width: none;
+  max-height: calc(100% - 1.5rem);
+  border: 1px solid var(--rule);
+  padding: clamp(.65rem, 2vw, 1.2rem);
+  background: var(--paper);
+  color: var(--ink);
+}
+.poster-viewer::backdrop { background: #0a111cd9; }
+.poster-viewer-head { display: flex; align-items: start; justify-content: space-between; gap: .75rem; margin-bottom: .65rem; }
+.poster-viewer-head h3 { font-size: 1rem; }
+.poster-sheet { display: grid; place-items: center; background: var(--page); }
+.poster-sheet img { width: auto; height: auto; max-height: 73dvh; object-fit: contain; }
+.poster-pdf { display: inline-block; margin-top: .65rem; font-size: .9rem; font-weight: 650; }
+
+@media screen and (min-width: 42rem) {
+  .poster-list { --poster-count: 3.5; }
+}
+@media screen and (min-width: 58rem) {
+  .poster-list { --poster-count: 5; }
+}
 
 .background-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 2.35rem; }
 .background-grid h3 { margin-bottom: .94rem; }
@@ -341,6 +404,8 @@ footer p { font-size: .94rem; flex: 0 0 100%; order: 1; }
   .section { margin-top: 1.4rem; padding-top: 1.2rem; }
   .profile, footer .wrap { padding-block: .7rem; }
   .papers li, article, .background-grid > div { break-inside: avoid; }
+  .poster-strip-controls:not([hidden]) { display: none; }
+  .poster-list { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; }
   .section-head, h3, h4 { break-after: avoid; }
   footer a { color: black; }
 }
