@@ -331,7 +331,6 @@ footer p { font-size: .94rem; flex: 0 0 100%; order: 1; }
     --selection: #35495e;
     --footer: #101722;
   }
-  :root[data-theme="dark"] .brand img { background: #e4ebf3; border-radius: .25rem; padding: .12rem; }
   :root[data-theme="dark"] .studies img { background: #dbe2e8; padding: .35rem; }
 }
 @media print {
