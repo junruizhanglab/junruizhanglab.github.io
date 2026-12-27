@@ -37,9 +37,7 @@ posterList.addEventListener('click', event => {
   image.src = link.dataset.poster;
   posterViewerTitle.textContent = title;
   posterSheet.replaceChildren(image);
-  posterPdf.href = link.dataset.pdf
-    ? `https://researchspace.auckland.ac.nz/server/api/core/bitstreams/${link.dataset.pdf}/content`
-    : link.href;
+  posterPdf.href = link.href;
   link.focus({ preventScroll: true });
   posterViewer.showModal();
 });
